@@ -25,13 +25,15 @@ const { articles } = Astro.props;
         Keep reading
       </h2>
       <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {articles.map((article) => {
+        {articles.map((article, index) => {
           const category = getCategorySlug(article);
           const readingMinutes = estimateReadingTime(article.body ?? "");
           return (
             <a
               href={getArticleUrl(article)}
-              class="group flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 no-underline transition-colors hover:border-[var(--accent)]"
+              data-reveal
+              style={`transition-delay: ${index * 80}ms`}
+              class="group flex flex-col rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 no-underline transition hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-md"
             >
               {category && (
                 <span class="eyebrow-pill self-start">

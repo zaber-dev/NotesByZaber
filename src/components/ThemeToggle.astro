@@ -8,7 +8,7 @@
   id="theme-toggle"
   type="button"
   aria-label="Toggle color theme"
-  class="grid size-9 shrink-0 place-items-center rounded-full border border-[var(--border)] text-[var(--fg-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+  class="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full border border-[var(--border)] text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95"
 >
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -18,7 +18,7 @@
     stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
-    class="size-4.5 dark:hidden"
+    class="absolute size-4.5 transition-all duration-300 ease-out dark:-rotate-90 dark:scale-50 dark:opacity-0"
   >
     <circle cx="12" cy="12" r="4"></circle>
     <path
@@ -33,7 +33,7 @@
     stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
-    class="hidden size-4.5 dark:block"
+    class="absolute size-4.5 rotate-90 scale-50 opacity-0 transition-all duration-300 ease-out dark:rotate-0 dark:scale-100 dark:opacity-100"
   >
     <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"></path>
   </svg>

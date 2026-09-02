@@ -11,7 +11,7 @@ const { tag, count, size = "sm" } = Astro.props;
 <a
   href={`/tags/${tag}`}
   class:list={[
-    "inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] font-mono no-underline text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]",
+    "inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] font-mono no-underline text-[var(--fg-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95",
     size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-sm",
   ]}
 >

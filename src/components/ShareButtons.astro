@@ -30,7 +30,7 @@ const links = [
         href={link.href}
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] no-underline transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95"
       >
         {link.label}
       </a>
@@ -39,7 +39,7 @@ const links = [
   <button
     type="button"
     data-copy-link
-    class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+    class="rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95"
   >
     Copy link
   </button>
