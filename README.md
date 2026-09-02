@@ -9,8 +9,9 @@ Article content for [Zaber's Note](https://notes.zaber.dev) — nothing but
   for the frontmatter schema.
 - `timeline/timeline.json` — the flat array of dated entries behind
   `/timeline`.
-- `site.json` — site title, tagline, description, and author info (name,
-  bio, email, social links).
+- `site.json` — site title, tagline, description, author info (name, bio,
+  email, social links), and optional `googleAnalyticsId` / `commentsSiteKey`
+  (each omittable to disable that feature).
 - `now.json` — the dated list of items behind the `/now` page.
 - `about.md` — the narrative body of the `/about` page, in Markdown.
 
