@@ -1,0 +1,41 @@
+{
+  "name": "notesbyzaber",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zaber's Note — an open-source, enterprise-grade static blog engine built with Astro. Write articles as Markdown, organize them into categories with folders, and publish to GitHub Pages.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "generate:og": "node scripts/generate-og.mjs",
+    "sync:content": "bash scripts/sync-content.sh"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.10",
+    "astro-expressive-code": "^0.44.2",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "prettier-plugin-astro": "^0.14.1",
+    "sharp": "^0.35.4"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

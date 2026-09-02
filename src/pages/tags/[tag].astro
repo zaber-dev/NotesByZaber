@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleRow from "@/components/ArticleRow.astro";
+import { getAllTags, getArticlesByTag } from "@/utils/content";
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  return Promise.all(
+    tags.map(async ({ tag }) => ({
+      params: { tag },
+      props: { articles: await getArticlesByTag(tag) },
+    })),
+  );
+}
+
+const { tag } = Astro.params;
+const { articles } = Astro.props;
+---
+
+<BaseLayout
+  title={`#${tag}`}
+  description={`Every article tagged #${tag} on Zaber's Note.`}
+  path={`/tags/${tag}`}
+>
+  <section class="mx-auto max-w-3xl px-6 py-12 sm:py-16">
+    <p class="font-mono text-sm text-[var(--accent)]">Tag</p>
+    <h1
+      class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
+    >
+      #{tag}
+    </h1>
+    <p class="mt-3 text-[var(--fg-muted)]">
+      {articles.length} article{articles.length === 1 ? "" : "s"}
+    </p>
+
+    <div class="mt-8">
+      {articles.map((article, index) => <ArticleRow article={article} index={index} />)}
+    </div>
+  </section>
+</BaseLayout>

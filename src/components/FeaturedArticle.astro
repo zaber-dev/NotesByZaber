@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import type { Article } from "@/utils/content";
+import {
+  estimateReadingTime,
+  formatCategoryLabel,
+  formatDate,
+  getArticleUrl,
+  getCategorySlug,
+} from "@/utils/content";
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const category = getCategorySlug(article);
+const readingMinutes = estimateReadingTime(article.body ?? "");
+const url = getArticleUrl(article);
+---
+
+<a
+  href={url}
+  class="group relative grid gap-8 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--bg-elevated)] p-8 no-underline transition-colors hover:border-[var(--accent)]/40 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
+>
+  <div class="flex flex-col justify-center">
+    <div class="flex items-center gap-3 font-mono text-xs text-[var(--fg-muted)]">
+      {
+        category && (
+          <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 font-medium text-[var(--accent)]">
+            {category.split("/").map(formatCategoryLabel).join(" / ")}
+          </span>
+        )
+      }
+      <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingMinutes} min read</span>
+    </div>
+
+    <h2
+      class="mt-5 font-[family-name:var(--font-display)] text-3xl leading-[1.1] font-semibold tracking-tight text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl"
+    >
+      {article.data.title}
+    </h2>
+
+    <p class="mt-4 max-w-lg text-base leading-relaxed text-[var(--fg-muted)]">
+      {article.data.description}
+    </p>
+
+    <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
+      Read the piece
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="size-4 transition-transform group-hover:translate-x-1"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6"></path>
+      </svg>
+    </span>
+  </div>
+
+  <div class="relative">
+    {
+      article.data.cover ? (
+        <Image
+          src={article.data.cover}
+          alt={article.data.coverAlt ?? ""}
+          width={640}
+          height={480}
+          class="h-full w-full rounded-2xl object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      ) : (
+        <div class="flex h-full min-h-48 items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--bg)] p-8">
+          <span class="text-center font-[family-name:var(--font-display)] text-6xl leading-none text-[var(--border)] select-none">
+            &ldquo;
+          </span>
+        </div>
+      )
+    }
+  </div>
+</a>

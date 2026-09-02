@@ -1,0 +1,61 @@
+---
+import type { Article } from "@/utils/content";
+import { getArticleUrl, getSeriesArticles, getSeriesNeighbors } from "@/utils/content";
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+if (!article.data.series) throw new Error("SeriesNav requires an article with a series");
+
+const seriesName = article.data.series.name;
+const parts = await getSeriesArticles(seriesName);
+const { prev, next } = await getSeriesNeighbors(article);
+---
+
+<aside class="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+  <p class="font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">
+    Series · {seriesName}
+  </p>
+  <ol class="mt-3 space-y-2">
+    {
+      parts.map((part) => (
+        <li>
+          <a
+            href={getArticleUrl(part)}
+            aria-current={part.id === article.id ? "page" : undefined}
+            class:list={[
+              "flex items-baseline gap-2 rounded-lg px-2 py-1.5 text-sm no-underline transition-colors",
+              part.id === article.id
+                ? "bg-[var(--code-bg)] font-medium text-[var(--fg)]"
+                : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
+            ]}
+          >
+            <span class="font-mono text-xs text-[var(--accent)]">{part.data.series?.part}.</span>
+            {part.data.title}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  {
+    (prev || next) && (
+      <div class="mt-4 flex justify-between gap-3 border-t border-[var(--border)] pt-4 text-sm">
+        {prev ? (
+          <a href={getArticleUrl(prev)} class="no-underline hover:underline">
+            &larr; Part {prev.data.series?.part}
+          </a>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <a href={getArticleUrl(next)} class="no-underline hover:underline">
+            Part {next.data.series?.part} &rarr;
+          </a>
+        )}
+      </div>
+    )
+  }
+</aside>

@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Attribute-based dark mode: <html data-theme="dark"> toggled by ThemeToggle.astro */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Brand: a single warm accent hue carries the entire UI. Blue shows up only
+     as a faint, near-imperceptible cool undertone in dark-mode neutrals —
+     never as a second competing accent. */
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd4;
+  --color-brand-200: #ffd9a8;
+  --color-brand-300: #ffbb70;
+  --color-brand-400: #ff9838;
+  --color-brand-500: #fb7a1f;
+  --color-brand-600: #ec5d0d;
+  --color-brand-700: #c4470c;
+  --color-brand-800: #9c3812;
+  --color-brand-900: #7e3012;
+
+  /* Neutral scale — a true, mostly-desaturated gray with the barest hint of
+     cool undertone in its darkest steps (dark-mode surfaces), not a visible
+     "blue" design element. */
+  --color-ink-50: #f7f7f6;
+  --color-ink-100: #ececea;
+  --color-ink-200: #d8d7d4;
+  --color-ink-300: #b3b1ac;
+  --color-ink-400: #8a8883;
+  --color-ink-500: #6b6a67;
+  --color-ink-600: #504f4d;
+  --color-ink-700: #3a3a3b;
+  --color-ink-800: #232326;
+  --color-ink-900: #131316;
+  --color-ink-950: #0c0c0e;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --bg: #fff8f2;
+  --bg-elevated: #fffefc;
+  --fg: var(--color-ink-950);
+  --fg-muted: #6b6560;
+  --border: #ece3d6;
+  --accent: var(--color-brand-600);
+  --accent-soft: var(--color-brand-100);
+  --accent-contrast: #fff7ed;
+  --link: var(--color-brand-700);
+  --code-bg: #f4ede1;
+  --selection: var(--color-brand-200);
+  --grain-opacity: 0.035;
+}
+
+[data-theme="dark"] {
+  --bg: var(--color-ink-950);
+  --bg-elevated: #17171a;
+  --fg: #f2f1ee;
+  --fg-muted: #a3a19c;
+  --border: #29292c;
+  --accent: var(--color-brand-400);
+  --accent-soft: #35220f;
+  --accent-contrast: #1a0e05;
+  --link: var(--color-brand-300);
+  --code-bg: #1c1c1f;
+  --selection: #4a2f14;
+  --grain-opacity: 0.06;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--color-ink-950);
+    --bg-elevated: #17171a;
+    --fg: #f2f1ee;
+    --fg-muted: #a3a19c;
+    --border: #29292c;
+    --accent: var(--color-brand-400);
+    --accent-soft: #35220f;
+    --accent-contrast: #1a0e05;
+    --link: var(--color-brand-300);
+    --code-bg: #1c1c1f;
+    --selection: #4a2f14;
+    --grain-opacity: 0.06;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    position: relative;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* A faint paper grain, site-wide — the one texture detail that keeps flat
+     color fields from looking like a generic SaaS template. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  header,
+  main,
+  footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  ::selection {
+    background-color: var(--selection);
+  }
+
+  a {
+    color: var(--link);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Long-form article typography. Deliberately not Tailwind's `prose` plugin —
+     hand-tuned measure, rhythm and link styling for a distinctive reading feel. */
+  .prose-article {
+    font-size: 1.1875rem;
+    line-height: 1.85;
+    max-width: 68ch;
+    color: var(--fg);
+  }
+
+  .prose-article > * + * {
+    margin-top: 1.7em;
+  }
+
+  .prose-article h2,
+  .prose-article h3,
+  .prose-article h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.25;
+    margin-top: 2.75em;
+    margin-bottom: 0.7em;
+    letter-spacing: -0.015em;
+  }
+
+  .prose-article h2 {
+    font-size: 1.85em;
+  }
+
+  .prose-article h3 {
+    font-size: 1.4em;
+  }
+
+  .prose-article p {
+    text-wrap: pretty;
+  }
+
+  /* A classic drop cap on the article's opening paragraph — the one detail
+     that signals "considered publication," not "default blog template." */
+  .prose-article > p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 3.6em;
+    font-weight: 600;
+    float: left;
+    line-height: 0.82;
+    padding: 0.03em 0.09em 0 0;
+    margin-top: 0.03em;
+    color: var(--accent);
+  }
+
+  .prose-article a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
+  }
+
+  .prose-article a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .prose-article :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--code-bg);
+    padding: 0.15em 0.4em;
+    border-radius: 0.4em;
+  }
+
+  .prose-article pre {
+    font-size: 0.9em;
+    line-height: 1.7;
+  }
+
+  /* A pull-quote treatment, not a bordered box — an oversized quotation
+     mark and display-serif italic carry the emphasis instead. */
+  .prose-article blockquote {
+    position: relative;
+    margin-inline: 0.25em;
+    padding-inline-start: 1.4em;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.3em;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+
+  .prose-article blockquote::before {
+    content: "\201C";
+    position: absolute;
+    left: -0.05em;
+    top: 0.08em;
+    font-size: 1.8em;
+    font-style: normal;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .prose-article blockquote p {
+    margin-top: 0;
+  }
+
+  .prose-article ul,
+  .prose-article ol {
+    padding-inline-start: 1.4em;
+  }
+
+  .prose-article li + li {
+    margin-top: 0.5em;
+  }
+
+  .prose-article li::marker {
+    color: var(--accent);
+  }
+
+  .prose-article img {
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+  }
+
+  .prose-article hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 3em 0;
+  }
+
+  .prose-article table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+  }
+
+  .prose-article th,
+  .prose-article td {
+    border: 1px solid var(--border);
+    padding: 0.5em 0.75em;
+    text-align: left;
+  }
+
+  .prose-article th {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--code-bg);
+  }
+
+  /* A faint dashed rule evoking a notebook page's perforated edge — used
+     sparingly as a section divider, not a literal blog "card" border. */
+  .notebook-rule {
+    border-top: 1px dashed var(--border);
+  }
+}

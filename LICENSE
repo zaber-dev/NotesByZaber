@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 Md Mahedi Zaman Zaber
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Additional Attribution Requirement
+
+This condition applies in addition to, and does not limit, the MIT License
+terms above. It covers the *code, design, and template* in this repository —
+see [CONTENT-LICENSE.md](./CONTENT-LICENSE.md) for the terms covering the
+written articles themselves, which are licensed separately.
+
+If you use this software — in whole or in substantial part — to build,
+deploy, or publish your own website or application, you must keep a visible,
+unmodified credit notice in the footer of every page it appears on, reading
+substantially:
+
+> Design & code originally built for [Zaber's Note](https://notes.zaber.dev)
+
+The credit must remain a working hyperlink to `https://notes.zaber.dev` and
+must not be hidden, minified into illegibility, or removed via configuration,
+unless you have obtained prior written permission from the copyright holder
+to omit it. Contact: mahedizaber51@gmail.com.
+
+This is the only condition beyond standard MIT terms. You are otherwise free
+to fork, modify, rebrand, and use this project — including commercially.

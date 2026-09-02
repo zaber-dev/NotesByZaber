@@ -1,0 +1,33 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# generated types
+*.tsbuildinfo
+
+# environment variables
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Article & timeline content lives in the `content` branch, not `main` —
+# see CONTRIBUTING.md. `npm run sync:content` populates these locally.
+src/content/articles/*
+!src/content/articles/.gitkeep
+src/content/timeline/*
+!src/content/timeline/.gitkeep
