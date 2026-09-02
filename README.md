@@ -72,18 +72,22 @@ The site runs at `http://localhost:4321`.
 | `npm run preview`      | Preview the production build locally                             |
 | `npm run check`        | Run `astro check` (types + diagnostics)                          |
 | `npm run format`       | Format the codebase with Prettier                                |
-| `npm run generate:og`  | Regenerate the default social share image                        |
-| `npm run sync:content` | Pull `src/content/{articles,timeline}` from the `content` branch |
+| `npm run generate:og`  | Regenerate the default social share image                              |
+| `npm run sync:content` | Pull `src/content/{articles,timeline,site.json,now.json}` from the `content` branch |
 
 ## Two branches: engine and content
 
 This repo deliberately splits in two:
 
 - **`main`** — the Astro engine: components, layouts, styles, config. No
-  article text lives here (`src/content/articles` and `src/content/timeline`
-  are gitignored on this branch, aside from an empty `.gitkeep`).
-- **`content`** — an orphan branch containing _only_ `articles/` and
-  `timeline/timeline.json`. No engine code, nothing to build.
+  article text or personal data lives here (`src/content/articles`,
+  `src/content/timeline`, `src/content/site.json`, and `src/content/now.json`
+  are gitignored on this branch, aside from an empty `.gitkeep` for the two
+  directories).
+- **`content`** — an orphan branch containing _only_ `articles/`,
+  `timeline/timeline.json`, `site.json` (site title/tagline/description and
+  author info), and `now.json` (the `/now` page). No engine code, nothing to
+  build.
 
 Publishing is just committing a `.md` file to the `content` branch — pushing
 it triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml),
@@ -97,9 +101,9 @@ CI delay (well under a minute) between pushing an article and seeing it
 live, instead of no delay at all.
 
 For local writing, `npm run sync:content` (see table above) pulls the
-`content` branch's articles into your working tree — it's gitignored on
-`main`, so nothing you sync gets accidentally committed to the engine
-branch.
+`content` branch's articles, timeline, site identity, and `/now` page into
+your working tree — it's gitignored on `main`, so nothing you sync gets
+accidentally committed to the engine branch.
 
 ## Writing an article
 
@@ -174,9 +178,8 @@ on every push to `main` _or_ `content`, using GitHub's native Pages Actions
 
 To use this template for your own subdomain:
 
-1. **Update branding** — edit `src/consts.ts` (title, tagline, author, nav
-   links, social URLs) and run `npm run generate:og` to regenerate the
-   default social image.
+1. **Update engine config** — edit `src/consts.ts` (canonical URL, nav
+   links, license attribution credit).
 2. **Set your domain** — update `site` in `astro.config.mjs` and the
    contents of `public/CNAME` to your domain.
 3. **Enable Pages** — in the repo's Settings → Pages, set the source to
@@ -185,7 +188,10 @@ To use this template for your own subdomain:
    (e.g. `notes`) pointing to `<your-username>.github.io`.
 5. **Start your own `content` branch** — create an orphan `content` branch
    (`git checkout --orphan content && git rm -rf . `) with your own
-   `articles/` and `timeline/timeline.json`, replacing the samples.
+   `articles/`, `timeline/timeline.json`, `site.json` (title, tagline,
+   description, author), and `now.json`, replacing the samples, then run
+   `npm run generate:og` to regenerate the default social image from your
+   new `site.json`.
 6. Push both branches. The workflow builds and deploys automatically on
    every push to either one.
 
@@ -200,14 +206,19 @@ src/
 │   └── …                   SEO tags, TOC, thread nav, tag pills, etc.
 ├── content/
 │   ├── articles/      Synced from the `content` branch — gitignored here
-│   └── timeline/      Synced from the `content` branch — gitignored here
-├── content.config.ts  Zod schemas for both collections
+│   ├── timeline/      Synced from the `content` branch — gitignored here
+│   ├── site.json      Synced from the `content` branch — gitignored here
+│   └── now.json       Synced from the `content` branch — gitignored here
+├── content.config.ts  Zod schemas for all four collections
 ├── layouts/           BaseLayout (header/footer shell) and ArticleLayout (notes)
 ├── pages/             File-based routing: /notes, /threads, /shelves,
 │                      /timeline, /now, /tags, /about
 ├── styles/            global.css — theme tokens, typography, dark mode
-├── utils/             Content queries (shelves, tags, threads) and SEO helpers
-└── consts.ts          Site-wide config — the one file most forks need to edit
+├── utils/
+│   ├── content.ts     Content queries (shelves, tags, threads)
+│   ├── seo.ts         JSON-LD and metadata helpers
+│   └── site.ts        getSiteConfig()/getNow() — reads site.json/now.json
+└── consts.ts          Engine-level config forks set up once (URL, nav, license credit)
 ```
 
 ## License

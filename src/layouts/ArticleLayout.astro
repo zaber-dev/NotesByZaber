@@ -6,7 +6,7 @@ import ReadingProgress from "@/components/ReadingProgress.astro";
 import TableOfContents from "@/components/TableOfContents.astro";
 import SeriesNav from "@/components/SeriesNav.astro";
 import TagPill from "@/components/TagPill.astro";
-import { AUTHOR, AUTHOR_AVATAR_URL } from "@/consts";
+import { getSiteConfig, gravatarUrl } from "@/utils/site";
 import {
   estimateReadingTime,
   formatCategoryLabel,
@@ -24,6 +24,8 @@ interface Props {
 }
 
 const { article, headings } = Astro.props;
+const site = await getSiteConfig();
+const authorAvatarUrl = gravatarUrl(site.author.email, 64);
 const categoryPath = getCategoryPath(article);
 const category = categoryPath.join("/");
 const categoryLabel = categoryPath.map(formatCategoryLabel).join(" / ");
@@ -52,7 +54,7 @@ const breadcrumbs = [
   publishedTime={article.data.date}
   modifiedTime={article.data.updated}
   tags={article.data.tags}
-  jsonLd={[articleJsonLd(article, readingMinutes), breadcrumbJsonLd(breadcrumbs)]}
+  jsonLd={[await articleJsonLd(article, readingMinutes), breadcrumbJsonLd(breadcrumbs)]}
 >
   <ReadingProgress />
 
@@ -103,14 +105,14 @@ const breadcrumbs = [
         class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm text-[var(--fg-muted)]"
       >
         <img
-          src={AUTHOR_AVATAR_URL}
+          src={authorAvatarUrl}
           alt=""
           width="32"
           height="32"
           class="size-8 rounded-full border border-[var(--border)] object-cover"
           loading="lazy"
         />
-        <span class="font-medium text-[var(--fg)]">{AUTHOR.name}</span>
+        <span class="font-medium text-[var(--fg)]">{site.author.name}</span>
         <span aria-hidden="true">·</span>
         <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
         <span aria-hidden="true">·</span>

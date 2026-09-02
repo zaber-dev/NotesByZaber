@@ -1,17 +1,22 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { AUTHOR, AUTHOR_AVATAR_URL, SITE } from "@/consts";
+import { SITE } from "@/consts";
+import { getSiteConfig, gravatarUrl } from "@/utils/site";
+
+const site = await getSiteConfig();
+const { author } = site;
+const authorAvatarUrl = gravatarUrl(author.email, 192);
 ---
 
 <BaseLayout
   title="About"
-  description={`About ${AUTHOR.name} and why ${SITE.title} exists.`}
+  description={`About ${author.name} and why ${site.title} exists.`}
   path="/about"
 >
   <section class="mx-auto max-w-2xl px-6 py-12 text-center sm:py-16">
     <img
-      src={AUTHOR_AVATAR_URL}
-      alt={AUTHOR.name}
+      src={authorAvatarUrl}
+      alt={author.name}
       width="96"
       height="96"
       class="mx-auto size-24 rounded-full border border-[var(--border)] object-cover"
@@ -24,10 +29,10 @@ import { AUTHOR, AUTHOR_AVATAR_URL, SITE } from "@/consts";
 
     <div class="prose-article mt-6 text-left">
       <p>
-        I'm {AUTHOR.name} — {AUTHOR.bio}
+        I'm {author.name} — {author.bio}
       </p>
       <p>
-        {SITE.title} is where I write down the things I've learned, built, broken, questioned, and eventually
+        {site.title} is where I write down the things I've learned, built, broken, questioned, and eventually
         figured out. Less a blog, more a running notebook: field notes from real projects, the occasional
         deep dive, and a timeline of how I got here.
       </p>
@@ -36,19 +41,19 @@ import { AUTHOR, AUTHOR_AVATAR_URL, SITE } from "@/consts";
         for your own writing — see the
         {" "}<a href={SITE.repo} target="_blank" rel="noopener noreferrer">repository</a> for the code,
         the license, and the one condition attached to reusing it (a small credit back to {
-          SITE.title
+          site.title
         }).
       </p>
       <p>You can find me elsewhere:</p>
       <ul>
-        <li><a href={AUTHOR.github} target="_blank" rel="me noopener noreferrer">GitHub</a></li>
-        <li><a href={AUTHOR.twitter} target="_blank" rel="me noopener noreferrer">Twitter</a></li>
+        <li><a href={author.github} target="_blank" rel="me noopener noreferrer">GitHub</a></li>
+        <li><a href={author.twitter} target="_blank" rel="me noopener noreferrer">Twitter</a></li>
         <li>
-          <a href={AUTHOR.website} target="_blank" rel="noopener noreferrer"
-            >{AUTHOR.website.replace("https://", "")}</a
+          <a href={author.website} target="_blank" rel="noopener noreferrer"
+            >{author.website.replace("https://", "")}</a
           >
         </li>
-        <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
+        <li><a href={`mailto:${author.email}`}>{author.email}</a></li>
       </ul>
     </div>
   </section>

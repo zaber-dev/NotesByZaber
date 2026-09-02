@@ -1,8 +1,11 @@
 ---
-import { LOGO_URL, NAV_LINKS, SITE } from "@/consts";
+import { BRANDING, NAV_LINKS } from "@/consts";
+import { getSiteConfig, githubAvatarUrl } from "@/utils/site";
 import ThemeToggle from "@/components/ThemeToggle.astro";
 
 const { pathname } = Astro.url;
+const site = await getSiteConfig();
+const logoUrl = BRANDING.logo ?? githubAvatarUrl(site.author.github, 60);
 
 function isActive(href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -18,13 +21,13 @@ function isActive(href: string) {
       class="flex items-center gap-2.5 font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-[var(--fg)] no-underline"
     >
       <img
-        src={LOGO_URL}
+        src={logoUrl}
         alt=""
         width="30"
         height="30"
         class="size-[30px] rounded-full border border-[var(--border)] object-cover"
       />
-      {SITE.title}
+      {site.title}
     </a>
 
     <nav

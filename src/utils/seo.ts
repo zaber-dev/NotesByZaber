@@ -1,27 +1,30 @@
-import { AUTHOR, SITE } from "@/consts";
+import { SITE } from "@/consts";
 import type { Article } from "@/utils/content";
+import { getSiteConfig } from "@/utils/site";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE.url).toString();
 }
 
-export function personJsonLd() {
+export async function personJsonLd() {
+  const { author } = await getSiteConfig();
   return {
     "@type": "Person",
-    name: AUTHOR.name,
+    name: author.name,
     url: SITE.url,
-    sameAs: [AUTHOR.github, AUTHOR.twitter, AUTHOR.website].filter(Boolean),
+    sameAs: [author.github, author.twitter, author.website].filter(Boolean),
   };
 }
 
-export function websiteJsonLd() {
+export async function websiteJsonLd() {
+  const site = await getSiteConfig();
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: SITE.title,
-    description: SITE.description,
+    name: site.title,
+    description: site.description,
     url: SITE.url,
-    author: personJsonLd(),
+    author: await personJsonLd(),
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE.url}/notes?q={search_term_string}`,
@@ -30,8 +33,9 @@ export function websiteJsonLd() {
   };
 }
 
-export function articleJsonLd(article: Article, readingMinutes: number) {
+export async function articleJsonLd(article: Article, readingMinutes: number) {
   const url = absoluteUrl(`/notes/${article.id}`);
+  const author = await personJsonLd();
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -39,8 +43,8 @@ export function articleJsonLd(article: Article, readingMinutes: number) {
     description: article.data.seo.description ?? article.data.description,
     datePublished: article.data.date.toISOString(),
     dateModified: (article.data.updated ?? article.data.date).toISOString(),
-    author: personJsonLd(),
-    publisher: personJsonLd(),
+    author,
+    publisher: author,
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     keywords: article.data.tags.join(", "),

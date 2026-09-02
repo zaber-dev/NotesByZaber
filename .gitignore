@@ -25,9 +25,12 @@ yarn-error.log*
 !.vscode/extensions.json
 .idea/
 
-# Article & timeline content lives in the `content` branch, not `main` —
-# see CONTRIBUTING.md. `npm run sync:content` populates these locally.
+# Article, timeline, and site identity/branding content lives in the
+# `content` branch, not `main` — see CONTRIBUTING.md. `npm run sync:content`
+# populates these locally.
 src/content/articles/*
 !src/content/articles/.gitkeep
 src/content/timeline/*
 !src/content/timeline/.gitkeep
+src/content/site.json
+src/content/now.json

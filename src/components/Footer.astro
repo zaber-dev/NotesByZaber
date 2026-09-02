@@ -1,7 +1,11 @@
 ---
-import { AUTHOR, FOOTER_CREDIT, LOGO_URL, SITE } from "@/consts";
+import { BRANDING, FOOTER_CREDIT, SITE } from "@/consts";
+import { getSiteConfig, githubAvatarUrl } from "@/utils/site";
 
 const year = new Date().getFullYear();
+const site = await getSiteConfig();
+const { author } = site;
+const logoUrl = BRANDING.logo ?? githubAvatarUrl(author.github, 56);
 ---
 
 <footer class="border-t border-[var(--border)] bg-[var(--bg-muted)]">
@@ -10,7 +14,7 @@ const year = new Date().getFullYear();
       <div class="max-w-sm">
         <a href="/" class="flex items-center gap-2.5 no-underline">
           <img
-            src={LOGO_URL}
+            src={logoUrl}
             alt=""
             width="28"
             height="28"
@@ -19,11 +23,11 @@ const year = new Date().getFullYear();
           <span
             class="font-[family-name:var(--font-display)] text-lg font-extrabold text-[var(--fg)]"
           >
-            {SITE.title}
+            {site.title}
           </span>
         </a>
         <p class="mt-3 text-sm leading-relaxed text-[var(--fg-muted)]">
-          {SITE.tagline}
+          {site.tagline}
         </p>
       </div>
 
@@ -45,7 +49,7 @@ const year = new Date().getFullYear();
           <ul class="mt-3 space-y-2">
             <li>
               <a
-                href={AUTHOR.github}
+                href={author.github}
                 class="no-underline hover:underline"
                 rel="me noopener noreferrer"
                 target="_blank">GitHub</a
@@ -53,7 +57,7 @@ const year = new Date().getFullYear();
             </li>
             <li>
               <a
-                href={AUTHOR.twitter}
+                href={author.twitter}
                 class="no-underline hover:underline"
                 rel="me noopener noreferrer"
                 target="_blank">Twitter</a
@@ -61,7 +65,7 @@ const year = new Date().getFullYear();
             </li>
             <li><a href="/rss.xml" class="no-underline hover:underline">RSS</a></li>
             <li>
-              <a href={`mailto:${AUTHOR.email}`} class="no-underline hover:underline">Email</a>
+              <a href={`mailto:${author.email}`} class="no-underline hover:underline">Email</a>
             </li>
           </ul>
         </div>
@@ -71,7 +75,7 @@ const year = new Date().getFullYear();
     <div
       class="mt-10 flex flex-col gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--fg-muted)] sm:flex-row sm:items-center sm:justify-between"
     >
-      <p>&copy; {year} {AUTHOR.name}. Article text is not licensed for reuse without permission.</p>
+      <p>&copy; {year} {author.name}. Article text is not licensed for reuse without permission.</p>
       <p>
         {FOOTER_CREDIT.text}{" "}
         <a

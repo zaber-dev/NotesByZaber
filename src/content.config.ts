@@ -53,4 +53,35 @@ const timeline = defineCollection({
   }),
 });
 
-export const collections = { articles, timeline };
+/**
+ * Site identity and personal branding — who's writing, and what the site is
+ * called. This is data the site owner edits, not engine code, so it lives on
+ * the `content` branch alongside articles/timeline, not in src/consts.ts.
+ */
+const site = defineCollection({
+  loader: file("./src/content/site.json"),
+  schema: z.object({
+    title: z.string(),
+    tagline: z.string(),
+    description: z.string(),
+    author: z.object({
+      name: z.string(),
+      bio: z.string(),
+      email: z.string().email(),
+      twitter: z.string().url(),
+      github: z.string().url(),
+      website: z.string().url(),
+    }),
+  }),
+});
+
+/** The /now page — a short, dated statement, updated by hand every so often. */
+const now = defineCollection({
+  loader: file("./src/content/now.json"),
+  schema: z.object({
+    updated: z.coerce.date(),
+    items: z.array(z.string()),
+  }),
+});
+
+export const collections = { articles, timeline, site, now };

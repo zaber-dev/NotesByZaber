@@ -1,6 +1,7 @@
 ---
-import { AUTHOR, SITE } from "@/consts";
+import { SITE } from "@/consts";
 import { absoluteUrl } from "@/utils/seo";
+import { getSiteConfig } from "@/utils/site";
 
 interface Props {
   title: string;
@@ -30,9 +31,10 @@ const {
   jsonLd,
 } = Astro.props;
 
+const site = await getSiteConfig();
 const canonical = absoluteUrl(path);
 const ogImage = absoluteUrl(image);
-const pageTitle = path === "/" ? title : `${title} · ${SITE.title}`;
+const pageTitle = path === "/" ? title : `${title} · ${site.title}`;
 const graphs = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
@@ -46,14 +48,18 @@ const graphs = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:site_name" content={SITE.title} />
+<meta property="og:site_name" content={site.title} />
 <meta property="og:locale" content={SITE.locale} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-{AUTHOR.twitter && <meta name="twitter:site" content={`@${AUTHOR.twitter.split("/").pop()}`} />}
+{
+  site.author.twitter && (
+    <meta name="twitter:site" content={`@${site.author.twitter.split("/").pop()}`} />
+  )
+}
 
 {
   type === "article" && publishedTime && (

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Regenerates the default social share image at public/images/og-default.png.
- * Run this after changing the site title, tagline, or brand colors in src/consts.ts.
+ * Run this after changing the site title or tagline in src/content/site.json
+ * (run `npm run sync:content` first if that file hasn't been pulled locally).
  *
  * Usage: npm run generate:og
  */
@@ -9,11 +10,10 @@ import { mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-async function loadConsts() {
-  const source = await readFile(new URL("../src/consts.ts", import.meta.url), "utf-8");
-  const title = source.match(/title:\s*"([^"]+)"/)?.[1] ?? "Zaber's Note";
-  const tagline = source.match(/tagline:\s*"([^"]+)"/)?.[1] ?? "";
-  return { title, tagline };
+async function loadSiteConfig() {
+  const source = await readFile(new URL("../src/content/site.json", import.meta.url), "utf-8");
+  const { site } = JSON.parse(source);
+  return { title: site?.title ?? "Zaber's Note", tagline: site?.tagline ?? "" };
 }
 
 function escapeXml(value) {
@@ -38,7 +38,7 @@ function wrapText(text, maxChars) {
 }
 
 async function main() {
-  const { title, tagline } = await loadConsts();
+  const { title, tagline } = await loadSiteConfig();
   const width = 1200;
   const height = 630;
   const taglineLines = wrapText(tagline, 42);

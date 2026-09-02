@@ -2,7 +2,8 @@
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SEO from "@/components/SEO.astro";
-import { FAVICON_URL, SITE } from "@/consts";
+import { BRANDING, SITE } from "@/consts";
+import { getSiteConfig, githubAvatarUrl } from "@/utils/site";
 import "@/styles/global.css";
 
 interface Props {
@@ -19,6 +20,8 @@ interface Props {
 }
 
 const { path = Astro.url.pathname, ...seoProps } = Astro.props;
+const site = await getSiteConfig();
+const faviconUrl = BRANDING.favicon ?? githubAvatarUrl(site.author.github, 32);
 ---
 
 <!doctype html>
@@ -29,11 +32,11 @@ const { path = Astro.url.pathname, ...seoProps } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <link
       rel="icon"
-      type={FAVICON_URL.endsWith(".svg") ? "image/svg+xml" : "image/png"}
-      href={FAVICON_URL}
+      type={faviconUrl.endsWith(".svg") ? "image/svg+xml" : "image/png"}
+      href={faviconUrl}
     />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
     <meta name="theme-color" content={SITE.themeColorLight} media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content={SITE.themeColorDark} media="(prefers-color-scheme: dark)" />
 
