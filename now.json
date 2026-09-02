@@ -1,10 +1,12 @@
 {
   "now": {
-    "updated": "2026-09-01",
+    "updated": "2026-09-02",
     "items": [
-      "Building the engine behind this site — an Astro template for people who'd rather write Markdown than fight a CMS.",
-      "Working through a distributed-systems reading list; the cache series in /notes is a byproduct of that.",
-      "Open to interesting conversations about product engineering — reach out via the links below."
+      "Building Zaber's Notes — a personal space for documenting what I'm learning, building, solving, and thinking about.",
+      "Deepening my work across full-stack engineering, with a focus on Laravel, React, Flutter, system architecture, and building reliable products.",
+      "Exploring AI-assisted development, distributed systems, blockchain, and the engineering ideas that sit behind modern software.",
+      "Working on several ideas and projects while documenting the lessons, mistakes, and solutions along the way.",
+      "Always open to interesting conversations about technology, products, engineering, startups, and building things that matter."
     ]
   }
 }
