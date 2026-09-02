@@ -84,4 +84,9 @@ const now = defineCollection({
   }),
 });
 
-export const collections = { articles, timeline, site, now };
+/** The long-form body of the /about page, written in the author's own voice. */
+const about = defineCollection({
+  loader: glob({ pattern: "about.md", base: "./src/content" }),
+});
+
+export const collections = { articles, timeline, site, now, about };

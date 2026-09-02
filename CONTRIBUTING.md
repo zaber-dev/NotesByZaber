@@ -47,7 +47,7 @@ Useful scripts:
 | `npm run check`        | Run `astro check` (types + diagnostics)                          |
 | `npm run format`       | Format the codebase with Prettier                                |
 | `npm run generate:og`  | Regenerate the default social share image from `src/content/site.json` |
-| `npm run sync:content` | Pull `src/content/{articles,timeline,site.json,now.json}` from the `content` branch |
+| `npm run sync:content` | Pull `src/content/{articles,timeline,site.json,now.json,about.md}` from the `content` branch |
 
 ## Before opening a pull request
 

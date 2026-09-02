@@ -173,6 +173,30 @@ export async function getSeriesNeighbors(
   };
 }
 
+/**
+ * Other articles worth reading next: ranked by shared tags (weighted
+ * highest), then by being in the same category, then by recency. Falls
+ * back to the most recent other articles if nothing scores above zero.
+ */
+export async function getRelatedArticles(article: Article, limit = 3): Promise<Article[]> {
+  const all = await getAllArticles();
+  const categorySlug = getCategorySlug(article);
+  const tags = new Set(article.data.tags);
+
+  const scored = all
+    .filter((a) => a.id !== article.id)
+    .map((a) => {
+      const sharedTags = a.data.tags.filter((tag) => tags.has(tag)).length;
+      const sameCategory = getCategorySlug(a) === categorySlug && categorySlug !== "" ? 1 : 0;
+      return { article: a, score: sharedTags * 2 + sameCategory };
+    })
+    .sort(
+      (a, b) => b.score - a.score || b.article.data.date.valueOf() - a.article.data.date.valueOf(),
+    );
+
+  return scored.slice(0, limit).map((s) => s.article);
+}
+
 export function estimateReadingTime(text: string): number {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));

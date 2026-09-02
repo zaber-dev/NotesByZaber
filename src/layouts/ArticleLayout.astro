@@ -6,6 +6,9 @@ import ReadingProgress from "@/components/ReadingProgress.astro";
 import TableOfContents from "@/components/TableOfContents.astro";
 import SeriesNav from "@/components/SeriesNav.astro";
 import TagPill from "@/components/TagPill.astro";
+import ShareButtons from "@/components/ShareButtons.astro";
+import RelatedArticles from "@/components/RelatedArticles.astro";
+import Comments from "@/components/Comments.astro";
 import { getSiteConfig, gravatarUrl } from "@/utils/site";
 import {
   estimateReadingTime,
@@ -13,10 +16,11 @@ import {
   formatDate,
   getArticleUrl,
   getCategoryPath,
+  getRelatedArticles,
   slugify,
   type Article,
 } from "@/utils/content";
-import { articleJsonLd, breadcrumbJsonLd } from "@/utils/seo";
+import { absoluteUrl, articleJsonLd, breadcrumbJsonLd } from "@/utils/seo";
 
 interface Props {
   article: Article;
@@ -33,6 +37,7 @@ const readingMinutes = estimateReadingTime(article.body ?? "");
 const url = getArticleUrl(article);
 const tocHeadingCount = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length;
 const showContextRow = tocHeadingCount > 2 || Boolean(article.data.series);
+const relatedArticles = await getRelatedArticles(article);
 
 const breadcrumbs = [
   { name: "Notes", url: "/notes" },
@@ -164,6 +169,18 @@ const breadcrumbs = [
           </div>
         )
       }
+
+      <div class="mt-8 border-t border-[var(--border)] pt-8">
+        <ShareButtons url={absoluteUrl(url)} title={article.data.title} />
+      </div>
+
+      <div class="mt-14 border-t border-[var(--border)] pt-10">
+        <RelatedArticles articles={relatedArticles} />
+      </div>
+
+      <div class="mt-14 border-t border-[var(--border)] pt-10">
+        <Comments />
+      </div>
     </div>
   </article>
 </BaseLayout>

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Pulls src/content/{articles,timeline,site.json,now.json} from the `content`
-# branch into the local working tree. Content lives in its own branch (see
-# CONTRIBUTING.md) so it can be published independently of the engine code —
-# this script (and the CI step in .github/workflows/deploy.yml) is what
-# stitches the two back together for a build.
+# Pulls src/content/{articles,timeline,site.json,now.json,about.md} from the
+# `content` branch into the local working tree. Content lives in its own
+# branch (see CONTRIBUTING.md) so it can be published independently of the
+# engine code — this script (and the CI step in .github/workflows/deploy.yml)
+# is what stitches the two back together for a build.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -30,5 +30,6 @@ cp -r "$WORKTREE_DIR/articles" src/content/articles
 cp -r "$WORKTREE_DIR/timeline" src/content/timeline
 cp "$WORKTREE_DIR/site.json" src/content/site.json
 cp "$WORKTREE_DIR/now.json" src/content/now.json
+cp "$WORKTREE_DIR/about.md" src/content/about.md
 
-echo "Synced $(find src/content/articles -name '*.md' | wc -l | tr -d ' ') article(s), timeline.json, site.json, and now.json from '$REMOTE/$BRANCH'."
+echo "Synced $(find src/content/articles -name '*.md' | wc -l | tr -d ' ') article(s), timeline.json, site.json, now.json, and about.md from '$REMOTE/$BRANCH'."

@@ -34,3 +34,4 @@ src/content/timeline/*
 !src/content/timeline/.gitkeep
 src/content/site.json
 src/content/now.json
+src/content/about.md

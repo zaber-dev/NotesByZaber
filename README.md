@@ -35,6 +35,9 @@ database, no server.
 - **Reading time, tags, timeline** — reading time is computed from word
   count, tags get their own index pages, and `/timeline` renders a
   chronological life-and-work timeline from a single data file.
+- **Related notes & sharing** — each note surfaces a "Keep reading" row
+  ranked by shared tags/category, plus share links (X, LinkedIn, Reddit,
+  copy link) and a [Free Comments](https://freecomments.io) thread.
 - **Light & dark mode** — a flicker-free theme toggle with a single warm
   accent color, tuned separately for both themes.
 - **Content lives in its own branch** — notes publish from the `content`
@@ -73,7 +76,7 @@ The site runs at `http://localhost:4321`.
 | `npm run check`        | Run `astro check` (types + diagnostics)                          |
 | `npm run format`       | Format the codebase with Prettier                                |
 | `npm run generate:og`  | Regenerate the default social share image                              |
-| `npm run sync:content` | Pull `src/content/{articles,timeline,site.json,now.json}` from the `content` branch |
+| `npm run sync:content` | Pull `src/content/{articles,timeline,site.json,now.json,about.md}` from the `content` branch |
 
 ## Two branches: engine and content
 
@@ -81,13 +84,13 @@ This repo deliberately splits in two:
 
 - **`main`** — the Astro engine: components, layouts, styles, config. No
   article text or personal data lives here (`src/content/articles`,
-  `src/content/timeline`, `src/content/site.json`, and `src/content/now.json`
-  are gitignored on this branch, aside from an empty `.gitkeep` for the two
-  directories).
+  `src/content/timeline`, `src/content/site.json`, `src/content/now.json`,
+  and `src/content/about.md` are gitignored on this branch, aside from an
+  empty `.gitkeep` for the two directories).
 - **`content`** — an orphan branch containing _only_ `articles/`,
   `timeline/timeline.json`, `site.json` (site title/tagline/description and
-  author info), and `now.json` (the `/now` page). No engine code, nothing to
-  build.
+  author info), `now.json` (the `/now` page), and `about.md` (the `/about`
+  page body). No engine code, nothing to build.
 
 Publishing is just committing a `.md` file to the `content` branch — pushing
 it triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml),
@@ -101,9 +104,9 @@ CI delay (well under a minute) between pushing an article and seeing it
 live, instead of no delay at all.
 
 For local writing, `npm run sync:content` (see table above) pulls the
-`content` branch's articles, timeline, site identity, and `/now` page into
-your working tree — it's gitignored on `main`, so nothing you sync gets
-accidentally committed to the engine branch.
+`content` branch's articles, timeline, site identity, `/now` page, and
+`/about` body into your working tree — it's gitignored on `main`, so
+nothing you sync gets accidentally committed to the engine branch.
 
 ## Writing an article
 
@@ -189,10 +192,14 @@ To use this template for your own subdomain:
 5. **Start your own `content` branch** — create an orphan `content` branch
    (`git checkout --orphan content && git rm -rf . `) with your own
    `articles/`, `timeline/timeline.json`, `site.json` (title, tagline,
-   description, author), and `now.json`, replacing the samples, then run
-   `npm run generate:og` to regenerate the default social image from your
-   new `site.json`.
-6. Push both branches. The workflow builds and deploys automatically on
+   description, author), `now.json`, and `about.md`, replacing the samples,
+   then run `npm run generate:og` to regenerate the default social image
+   from your new `site.json`.
+6. **Get your own comments site key** — sign up at
+   [freecomments.io](https://freecomments.io) and swap the `data-site-key`
+   in [`src/components/Comments.astro`](./src/components/Comments.astro)
+   for yours.
+7. Push both branches. The workflow builds and deploys automatically on
    every push to either one.
 
 ## Project structure
@@ -200,22 +207,27 @@ To use this template for your own subdomain:
 ```
 src/
 ├── components/
-│   ├── Header.astro        Top nav — pill links, theme toggle
-│   ├── ArticleRow.astro    Editorial index-list row (notes listings)
+│   ├── Header.astro          Top nav — pill links, theme toggle
+│   ├── ArticleRow.astro      Editorial index-list row (notes listings)
 │   ├── FeaturedArticle.astro
-│   └── …                   SEO tags, TOC, thread nav, tag pills, etc.
+│   ├── ShareButtons.astro    X/LinkedIn/Reddit + copy-link, on each note
+│   ├── RelatedArticles.astro "Keep reading" — ranked by shared tags/category
+│   ├── Comments.astro        Free Comments embed (data-site-key)
+│   ├── BackToTop.astro       Small floating scroll-to-top button
+│   └── …                     SEO tags, TOC, thread nav, tag pills, etc.
 ├── content/
 │   ├── articles/      Synced from the `content` branch — gitignored here
 │   ├── timeline/      Synced from the `content` branch — gitignored here
 │   ├── site.json      Synced from the `content` branch — gitignored here
-│   └── now.json       Synced from the `content` branch — gitignored here
-├── content.config.ts  Zod schemas for all four collections
+│   ├── now.json       Synced from the `content` branch — gitignored here
+│   └── about.md       Synced from the `content` branch — gitignored here
+├── content.config.ts  Zod schemas for all five collections
 ├── layouts/           BaseLayout (header/footer shell) and ArticleLayout (notes)
 ├── pages/             File-based routing: /notes, /threads, /shelves,
 │                      /timeline, /now, /tags, /about
 ├── styles/            global.css — theme tokens, typography, dark mode
 ├── utils/
-│   ├── content.ts     Content queries (shelves, tags, threads)
+│   ├── content.ts     Content queries (shelves, tags, threads, related notes)
 │   ├── seo.ts         JSON-LD and metadata helpers
 │   └── site.ts        getSiteConfig()/getNow() — reads site.json/now.json
 └── consts.ts          Engine-level config forks set up once (URL, nav, license credit)

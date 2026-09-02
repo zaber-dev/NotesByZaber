@@ -1,11 +1,20 @@
 ---
+import { getEntry, render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { SITE } from "@/consts";
 import { getSiteConfig, gravatarUrl } from "@/utils/site";
 
 const site = await getSiteConfig();
 const { author } = site;
 const authorAvatarUrl = gravatarUrl(author.email, 192);
+
+const aboutEntry = await getEntry("about", "about");
+if (!aboutEntry) {
+  throw new Error(
+    "Missing about.md on the content branch. Run `npm run sync:content` and make sure " +
+      "the content branch has an about.md.",
+  );
+}
+const { Content } = await render(aboutEntry);
 ---
 
 <BaseLayout
@@ -31,19 +40,7 @@ const authorAvatarUrl = gravatarUrl(author.email, 192);
       <p>
         I'm {author.name} — {author.bio}
       </p>
-      <p>
-        {site.title} is where I write down the things I've learned, built, broken, questioned, and eventually
-        figured out. Less a blog, more a running notebook: field notes from real projects, the occasional
-        deep dive, and a timeline of how I got here.
-      </p>
-      <p>
-        This site is open source. If you like the way it looks or works, you're welcome to use it
-        for your own writing — see the
-        {" "}<a href={SITE.repo} target="_blank" rel="noopener noreferrer">repository</a> for the code,
-        the license, and the one condition attached to reusing it (a small credit back to {
-          site.title
-        }).
-      </p>
+      <Content />
       <p>You can find me elsewhere:</p>
       <ul>
         <li><a href={author.github} target="_blank" rel="me noopener noreferrer">GitHub</a></li>
