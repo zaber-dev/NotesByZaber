@@ -62,6 +62,7 @@ function isActive(href: string) {
         type="button"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
+        aria-controls="mobile-nav"
         class="grid size-9 place-items-center rounded-full border border-[var(--border)] text-[var(--fg-muted)] md:hidden"
       >
         <svg
@@ -88,7 +89,13 @@ function isActive(href: string) {
       NAV_LINKS.map((link) => (
         <a
           href={link.href}
-          class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--fg-muted)] no-underline hover:bg-[var(--code-bg)] hover:text-[var(--fg)]"
+          aria-current={isActive(link.href) ? "page" : undefined}
+          class:list={[
+            "rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors",
+            isActive(link.href)
+              ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+              : "text-[var(--fg-muted)] hover:bg-[var(--code-bg)] hover:text-[var(--fg)]",
+          ]}
         >
           {link.label}
         </a>

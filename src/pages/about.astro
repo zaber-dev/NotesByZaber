@@ -34,14 +34,20 @@ import { AUTHOR, AUTHOR_AVATAR_URL, SITE } from "@/consts";
       <p>
         This site is open source. If you like the way it looks or works, you're welcome to use it
         for your own writing — see the
-        {" "}<a href={SITE.repo}>repository</a> for the code, the license, and the one condition attached
-        to reusing it (a small credit back to {SITE.title}).
+        {" "}<a href={SITE.repo} target="_blank" rel="noopener noreferrer">repository</a> for the code,
+        the license, and the one condition attached to reusing it (a small credit back to {
+          SITE.title
+        }).
       </p>
       <p>You can find me elsewhere:</p>
       <ul>
-        <li><a href={AUTHOR.github}>GitHub</a></li>
-        <li><a href={AUTHOR.twitter}>Twitter</a></li>
-        <li><a href={AUTHOR.website}>{AUTHOR.website.replace("https://", "")}</a></li>
+        <li><a href={AUTHOR.github} target="_blank" rel="me noopener noreferrer">GitHub</a></li>
+        <li><a href={AUTHOR.twitter} target="_blank" rel="me noopener noreferrer">Twitter</a></li>
+        <li>
+          <a href={AUTHOR.website} target="_blank" rel="noopener noreferrer"
+            >{AUTHOR.website.replace("https://", "")}</a
+          >
+        </li>
         <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
       </ul>
     </div>

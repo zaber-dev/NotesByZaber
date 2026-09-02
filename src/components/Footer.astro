@@ -44,10 +44,20 @@ const year = new Date().getFullYear();
           </p>
           <ul class="mt-3 space-y-2">
             <li>
-              <a href={AUTHOR.github} class="no-underline hover:underline" rel="me">GitHub</a>
+              <a
+                href={AUTHOR.github}
+                class="no-underline hover:underline"
+                rel="me noopener noreferrer"
+                target="_blank">GitHub</a
+              >
             </li>
             <li>
-              <a href={AUTHOR.twitter} class="no-underline hover:underline" rel="me">Twitter</a>
+              <a
+                href={AUTHOR.twitter}
+                class="no-underline hover:underline"
+                rel="me noopener noreferrer"
+                target="_blank">Twitter</a
+              >
             </li>
             <li><a href="/rss.xml" class="no-underline hover:underline">RSS</a></li>
             <li>
@@ -73,6 +83,8 @@ const year = new Date().getFullYear();
         <span aria-hidden="true"> · </span>
         <a
           href={SITE.repo}
+          target="_blank"
+          rel="noopener noreferrer"
           class="underline decoration-dotted underline-offset-2 hover:text-[var(--accent)]"
         >
           source & license

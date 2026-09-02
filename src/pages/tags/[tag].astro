@@ -23,7 +23,12 @@ const { articles } = Astro.props;
   path={`/tags/${tag}`}
 >
   <section class="mx-auto max-w-3xl px-6 py-12 text-center sm:py-16">
-    <span class="eyebrow-pill">{articles.length} note{articles.length === 1 ? "" : "s"}</span>
+    <a href="/tags" class="text-sm text-[var(--fg-muted)] no-underline hover:underline"
+      >&larr; All tags</a
+    >
+    <span class="eyebrow-pill mx-auto mt-4 block w-fit"
+      >{articles.length} note{articles.length === 1 ? "" : "s"}</span
+    >
     <h1
       class="mt-4 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl"
     >
