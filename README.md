@@ -9,6 +9,9 @@ Article content for [Zaber's Note](https://notes.zaber.dev) — nothing but
   for the frontmatter schema.
 - `timeline/timeline.json` — the flat array of dated entries behind
   `/timeline`.
+- `site.json` — site title, tagline, description, and author info (name,
+  bio, email, social links).
+- `now.json` — the dated list of items behind the `/now` page.
 
 Pushing here triggers [`.github/workflows/deploy.yml`](https://github.com/zaber-dev/NotesByZaber/blob/main/.github/workflows/deploy.yml)
 on `main`, which pulls this branch in and rebuilds the static site.

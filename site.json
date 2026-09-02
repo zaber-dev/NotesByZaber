@@ -1,0 +1,15 @@
+{
+  "site": {
+    "title": "Zaber's Note",
+    "tagline": "Things I've learned, built, broken, questioned, and figured out",
+    "description": "A personal engineering notebook — essays and field notes on software, product, and the occasional life lesson, by Md Mahedi Zaman Zaber.",
+    "author": {
+      "name": "Md Mahedi Zaman Zaber",
+      "bio": "Product-minded full-stack engineer, building things at the intersection of code and craft.",
+      "email": "hello@zaber.dev",
+      "twitter": "https://twitter.com/zaberdev",
+      "github": "https://github.com/zaber-dev",
+      "website": "https://zealtyro.com"
+    }
+  }
+}
