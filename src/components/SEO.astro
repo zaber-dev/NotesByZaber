@@ -55,11 +55,6 @@ const graphs = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
-{
-  site.author.twitter && (
-    <meta name="twitter:site" content={`@${site.author.twitter.split("/").pop()}`} />
-  )
-}
 
 {
   type === "article" && publishedTime && (

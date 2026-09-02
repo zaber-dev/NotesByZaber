@@ -5,7 +5,7 @@ export interface Author {
   name: string;
   bio: string;
   email: string;
-  twitter: string;
+  linkedin: string;
   github: string;
   website: string;
 }
@@ -15,6 +15,8 @@ export interface SiteConfig {
   tagline: string;
   description: string;
   author: Author;
+  googleAnalyticsId?: string;
+  commentsSiteKey?: string;
 }
 
 /** Site identity + author info, from the `content` branch's site.json. */

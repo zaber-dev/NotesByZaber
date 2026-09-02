@@ -12,7 +12,7 @@ export async function personJsonLd() {
     "@type": "Person",
     name: author.name,
     url: SITE.url,
-    sameAs: [author.github, author.twitter, author.website].filter(Boolean),
+    sameAs: [author.github, author.linkedin, author.website].filter(Boolean),
   };
 }
 

@@ -39,14 +39,14 @@ for how the `main`/`content` split works.
 
 Useful scripts:
 
-| Command                | Purpose                                                          |
-| ---------------------- | ---------------------------------------------------------------- |
-| `npm run dev`          | Local dev server with hot reload                                 |
-| `npm run build`        | Type-check and build the production site to `dist/`              |
-| `npm run preview`      | Preview the production build locally                             |
-| `npm run check`        | Run `astro check` (types + diagnostics)                          |
-| `npm run format`       | Format the codebase with Prettier                                |
-| `npm run generate:og`  | Regenerate the default social share image from `src/content/site.json` |
+| Command                | Purpose                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Local dev server with hot reload                                                             |
+| `npm run build`        | Type-check and build the production site to `dist/`                                          |
+| `npm run preview`      | Preview the production build locally                                                         |
+| `npm run check`        | Run `astro check` (types + diagnostics)                                                      |
+| `npm run format`       | Format the codebase with Prettier                                                            |
+| `npm run generate:og`  | Regenerate the default social share image from `src/content/site.json`                       |
 | `npm run sync:content` | Pull `src/content/{articles,timeline,site.json,now.json,about.md}` from the `content` branch |
 
 ## Before opening a pull request

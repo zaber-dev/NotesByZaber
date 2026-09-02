@@ -3,6 +3,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SEO from "@/components/SEO.astro";
 import BackToTop from "@/components/BackToTop.astro";
+import GoogleAnalytics from "@/components/GoogleAnalytics.astro";
 import { BRANDING, SITE } from "@/consts";
 import { getSiteConfig, githubAvatarUrl } from "@/utils/site";
 import "@/styles/global.css";
@@ -42,6 +43,7 @@ const faviconUrl = BRANDING.favicon ?? githubAvatarUrl(site.author.github, 32);
     <meta name="theme-color" content={SITE.themeColorDark} media="(prefers-color-scheme: dark)" />
 
     <SEO path={path} {...seoProps} />
+    {site.googleAnalyticsId && <GoogleAnalytics measurementId={site.googleAnalyticsId} />}
 
     <script is:inline>
       // Runs before first paint to prevent a flash of the wrong theme.

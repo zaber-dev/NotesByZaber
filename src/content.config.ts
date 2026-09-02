@@ -68,10 +68,14 @@ const site = defineCollection({
       name: z.string(),
       bio: z.string(),
       email: z.string().email(),
-      twitter: z.string().url(),
+      linkedin: z.string().url(),
       github: z.string().url(),
       website: z.string().url(),
     }),
+    /** Google Analytics measurement ID (e.g. "G-XXXXXXXXXX"). Omit to disable. */
+    googleAnalyticsId: z.string().optional(),
+    /** Free Comments (freecomments.io) site key. Omit to hide comments. */
+    commentsSiteKey: z.string().optional(),
   }),
 });
 

@@ -68,14 +68,14 @@ npm run dev
 
 The site runs at `http://localhost:4321`.
 
-| Command                | Purpose                                                          |
-| ---------------------- | ---------------------------------------------------------------- |
-| `npm run dev`          | Local dev server with hot reload (drafts visible)                |
-| `npm run build`        | Type-check and build the production site to `dist/`              |
-| `npm run preview`      | Preview the production build locally                             |
-| `npm run check`        | Run `astro check` (types + diagnostics)                          |
-| `npm run format`       | Format the codebase with Prettier                                |
-| `npm run generate:og`  | Regenerate the default social share image                              |
+| Command                | Purpose                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| `npm run dev`          | Local dev server with hot reload (drafts visible)                                            |
+| `npm run build`        | Type-check and build the production site to `dist/`                                          |
+| `npm run preview`      | Preview the production build locally                                                         |
+| `npm run check`        | Run `astro check` (types + diagnostics)                                                      |
+| `npm run format`       | Format the codebase with Prettier                                                            |
+| `npm run generate:og`  | Regenerate the default social share image                                                    |
 | `npm run sync:content` | Pull `src/content/{articles,timeline,site.json,now.json,about.md}` from the `content` branch |
 
 ## Two branches: engine and content
@@ -88,9 +88,10 @@ This repo deliberately splits in two:
   and `src/content/about.md` are gitignored on this branch, aside from an
   empty `.gitkeep` for the two directories).
 - **`content`** — an orphan branch containing _only_ `articles/`,
-  `timeline/timeline.json`, `site.json` (site title/tagline/description and
-  author info), `now.json` (the `/now` page), and `about.md` (the `/about`
-  page body). No engine code, nothing to build.
+  `timeline/timeline.json`, `site.json` (site title/tagline/description,
+  author info, Google Analytics ID, Free Comments site key), `now.json`
+  (the `/now` page), and `about.md` (the `/about` page body). No engine
+  code, nothing to build.
 
 Publishing is just committing a `.md` file to the `content` branch — pushing
 it triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml),
@@ -195,10 +196,11 @@ To use this template for your own subdomain:
    description, author), `now.json`, and `about.md`, replacing the samples,
    then run `npm run generate:og` to regenerate the default social image
    from your new `site.json`.
-6. **Get your own comments site key** — sign up at
-   [freecomments.io](https://freecomments.io) and swap the `data-site-key`
-   in [`src/components/Comments.astro`](./src/components/Comments.astro)
-   for yours.
+6. **Wire up comments and analytics (optional)** — set `googleAnalyticsId`
+   (from [Google Analytics](https://analytics.google.com)) and/or
+   `commentsSiteKey` (from [freecomments.io](https://freecomments.io)) in
+   your `site.json`. Both are optional — omit either one and that feature
+   just doesn't render.
 7. Push both branches. The workflow builds and deploys automatically on
    every push to either one.
 
