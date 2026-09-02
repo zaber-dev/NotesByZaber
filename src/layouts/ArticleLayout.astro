@@ -13,6 +13,7 @@ import {
   formatDate,
   getArticleUrl,
   getCategoryPath,
+  getCategorySlug,
   slugify,
   type Article,
 } from "@/utils/content";
@@ -29,10 +30,10 @@ const readingMinutes = estimateReadingTime(article.body ?? "");
 const url = getArticleUrl(article);
 
 const breadcrumbs = [
-  { name: "Articles", url: "/articles" },
+  { name: "Notes", url: "/notes" },
   ...categoryPath.map((segment, i) => ({
     name: formatCategoryLabel(segment),
-    url: `/categories/${categoryPath.slice(0, i + 1).join("/")}`,
+    url: `/shelves/${categoryPath.slice(0, i + 1).join("/")}`,
   })),
   { name: article.data.title, url },
 ];
@@ -49,6 +50,7 @@ const breadcrumbs = [
   modifiedTime={article.data.updated}
   tags={article.data.tags}
   jsonLd={[articleJsonLd(article, readingMinutes), breadcrumbJsonLd(breadcrumbs)]}
+  activeCategorySlug={getCategorySlug(article)}
 >
   <ReadingProgress />
 
@@ -75,7 +77,7 @@ const breadcrumbs = [
         article.data.series && (
           <p class="mb-3 font-mono text-xs font-medium tracking-wide text-[var(--accent)] uppercase">
             <a
-              href={`/series/${slugify(article.data.series.name)}`}
+              href={`/threads/${slugify(article.data.series.name)}`}
               class="no-underline hover:underline"
             >
               {article.data.series.name}
@@ -125,7 +127,7 @@ const breadcrumbs = [
           alt={article.data.coverAlt ?? ""}
           width={1200}
           height={630}
-          class="mt-10 w-full rounded-2xl border border-[var(--border)] object-cover"
+          class="mt-10 w-full rounded-lg border border-[var(--border)] object-cover"
           priority
         />
       )

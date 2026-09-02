@@ -33,7 +33,15 @@ export function getSlug(article: Article): string {
 }
 
 export function getArticleUrl(article: Article): string {
-  return `/articles/${article.id}`;
+  return `/notes/${article.id}`;
+}
+
+export function getCategoryUrl(categorySlug: string): string {
+  return `/shelves/${categorySlug}`;
+}
+
+export function getSeriesUrl(seriesSlug: string): string {
+  return `/threads/${seriesSlug}`;
 }
 
 /** All published articles (drafts excluded outside of dev), newest first. */
@@ -56,6 +64,47 @@ export async function getAllCategories(): Promise<string[]> {
   const all = await getAllArticles();
   const set = new Set(all.map(getCategorySlug).filter(Boolean));
   return [...set].sort();
+}
+
+export interface CategoryNode {
+  segment: string;
+  slug: string;
+  label: string;
+  count: number;
+  children: CategoryNode[];
+}
+
+/** Nested shelf tree mirroring the on-disk folder structure, for the sidebar explorer. */
+export async function getCategoryTree(): Promise<CategoryNode[]> {
+  const all = await getAllArticles();
+  const root: CategoryNode[] = [];
+
+  function findOrCreate(nodes: CategoryNode[], segment: string, slug: string): CategoryNode {
+    let node = nodes.find((n) => n.segment === segment);
+    if (!node) {
+      node = { segment, slug, label: formatCategoryLabel(segment), count: 0, children: [] };
+      nodes.push(node);
+    }
+    return node;
+  }
+
+  for (const article of all) {
+    let nodes = root;
+    let slugAcc = "";
+    for (const segment of getCategoryPath(article)) {
+      slugAcc = slugAcc ? `${slugAcc}/${segment}` : segment;
+      const node = findOrCreate(nodes, segment, slugAcc);
+      node.count += 1;
+      nodes = node.children;
+    }
+  }
+
+  const sortTree = (nodes: CategoryNode[]) => {
+    nodes.sort((a, b) => a.label.localeCompare(b.label));
+    nodes.forEach((n) => sortTree(n.children));
+  };
+  sortTree(root);
+  return root;
 }
 
 export async function getArticlesByTag(tag: string): Promise<Article[]> {

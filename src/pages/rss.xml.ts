@@ -1,7 +1,7 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { AUTHOR, SITE } from "@/consts";
-import { getAllArticles } from "@/utils/content";
+import { getAllArticles, getArticleUrl } from "@/utils/content";
 
 export async function GET(context: APIContext) {
   const articles = await getAllArticles();
@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
       title: article.data.title,
       description: article.data.description,
       pubDate: article.data.date,
-      link: `/articles/${article.id}`,
+      link: getArticleUrl(article),
       categories: article.data.tags,
     })),
   });

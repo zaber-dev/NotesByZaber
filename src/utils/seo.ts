@@ -24,14 +24,14 @@ export function websiteJsonLd() {
     author: personJsonLd(),
     potentialAction: {
       "@type": "SearchAction",
-      target: `${SITE.url}/articles?q={search_term_string}`,
+      target: `${SITE.url}/notes?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
 }
 
 export function articleJsonLd(article: Article, readingMinutes: number) {
-  const url = absoluteUrl(`/articles/${article.id}`);
+  const url = absoluteUrl(`/notes/${article.id}`);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",

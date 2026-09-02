@@ -1,138 +1,161 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ArticleRow from "@/components/ArticleRow.astro";
 import FeaturedArticle from "@/components/FeaturedArticle.astro";
 import TagPill from "@/components/TagPill.astro";
-import { AUTHOR, SITE } from "@/consts";
-import { getAllArticles, getAllTags, getFeaturedArticles } from "@/utils/content";
+import { NOW, SITE } from "@/consts";
+import {
+  formatDate,
+  getAllArticles,
+  getAllSeries,
+  getAllTags,
+  getFeaturedArticles,
+} from "@/utils/content";
 import { websiteJsonLd } from "@/utils/seo";
 
 const allArticles = await getAllArticles();
 const featured = (await getFeaturedArticles()).slice(0, 1)[0] ?? allArticles[0];
-const latest = allArticles.filter((a) => a.id !== featured?.id).slice(0, 5);
-const topTags = (await getAllTags()).slice(0, 10);
+const latest = allArticles.filter((a) => a.id !== featured?.id).slice(0, 6);
+const topTags = (await getAllTags()).slice(0, 8);
+const threads = (await getAllSeries()).slice(0, 4);
+const recentTimeline = (await getCollection("timeline"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 ---
 
 <BaseLayout title={SITE.title} description={SITE.description} path="/" jsonLd={websiteJsonLd()}>
-  <section class="relative overflow-hidden">
-    <div
-      class="pointer-events-none absolute inset-0"
-      style="background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 24px 24px; mask-image: radial-gradient(ellipse 65% 60% at 75% 0%, black 0%, transparent 72%);"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="pointer-events-none absolute -top-40 -right-40 size-[28rem] rounded-full bg-[var(--accent)]/10 blur-3xl"
-      aria-hidden="true"
-    >
-    </div>
-
-    <div class="relative mx-auto max-w-5xl px-6 pt-20 pb-24 sm:pt-28 sm:pb-32">
-      <p class="animate-fade-up font-mono text-sm text-[var(--accent)]">{AUTHOR.name} —</p>
+  <div class="mx-auto max-w-6xl px-6 py-10 sm:py-14">
+    <header class="max-w-2xl">
       <h1
-        class="animate-fade-up mt-4 max-w-4xl font-[family-name:var(--font-display)] text-[3.25rem] leading-[0.98] font-semibold tracking-tight text-[var(--fg)] sm:text-7xl"
-        style="animation-delay: 0.05s"
+        class="font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
       >
-        Zaber's <em class="text-[var(--accent)] not-italic">Note.</em>
+        {SITE.title}
       </h1>
-      <p
-        class="animate-fade-up mt-6 max-w-lg text-xl leading-relaxed text-[var(--fg-muted)]"
-        style="animation-delay: 0.1s"
-      >
+      <p class="mt-3 text-lg leading-relaxed text-[var(--fg-muted)]">
         {SITE.tagline}.
       </p>
-
-      <div
-        class="animate-fade-up mt-9 flex flex-wrap items-center gap-3"
-        style="animation-delay: 0.15s"
-      >
-        <a
-          href="/articles"
-          class="rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] no-underline shadow-[0_1px_0_rgba(0,0,0,0.15)_inset,0_8px_20px_-8px_var(--accent)] transition hover:-translate-y-px hover:shadow-[0_1px_0_rgba(0,0,0,0.15)_inset,0_12px_24px_-8px_var(--accent)] active:translate-y-0"
-        >
-          Read the articles
-        </a>
-        <a
-          href="/timeline"
-          class="rounded-full border border-[var(--border)] px-5 py-2.5 text-sm font-medium text-[var(--fg)] no-underline transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-        >
-          See the timeline
-        </a>
-      </div>
-
       {
         topTags.length > 0 && (
-          <div class="animate-fade-up mt-12 flex flex-wrap gap-2" style="animation-delay: 0.2s">
+          <div class="mt-5 flex flex-wrap gap-2">
             {topTags.map(({ tag, count }) => (
               <TagPill tag={tag} count={count} />
             ))}
           </div>
         )
       }
-    </div>
-  </section>
+    </header>
 
-  {
-    featured && (
-      <section class="mx-auto max-w-5xl px-6 pb-20">
-        <p class="mb-5 font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">
-          Start here
-        </p>
-        <FeaturedArticle article={featured} />
-      </section>
-    )
-  }
+    <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div class="min-w-0">
+        {
+          featured && (
+            <div class="mb-10">
+              <p class="mb-4 font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">
+                Start here
+              </p>
+              <FeaturedArticle article={featured} />
+            </div>
+          )
+        }
 
-  {
-    latest.length > 0 && (
-      <section class="notebook-rule bg-[var(--bg-elevated)]">
-        <div class="mx-auto max-w-3xl px-6 py-20">
-          <div class="flex items-end justify-between gap-4">
-            <h2 class="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--fg)]">
-              Latest
-            </h2>
-            <a href="/articles" class="text-sm font-medium no-underline hover:underline">
-              View all &rarr;
+        {
+          latest.length > 0 && (
+            <div>
+              <div class="flex items-end justify-between gap-4">
+                <h2 class="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--fg)]">
+                  Latest notes
+                </h2>
+                <a href="/notes" class="text-sm font-medium no-underline hover:underline">
+                  View all &rarr;
+                </a>
+              </div>
+              <div class="mt-1">
+                {latest.map((article, index) => (
+                  <ArticleRow article={article} index={index} />
+                ))}
+              </div>
+            </div>
+          )
+        }
+      </div>
+
+      <aside class="flex flex-col gap-6 lg:sticky lg:top-6 lg:h-fit">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+          <div class="flex items-center justify-between">
+            <p class="font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">Now</p>
+            <a
+              href="/now"
+              class="text-xs text-[var(--fg-muted)] no-underline hover:text-[var(--accent)]"
+            >
+              &rarr;
             </a>
           </div>
-          <div class="mt-2">
-            {latest.map((article, index) => (
-              <ArticleRow article={article} index={index} />
-            ))}
-          </div>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--fg)]">{NOW.items[0]}</p>
+          <p class="mt-3 text-xs text-[var(--fg-muted)]">
+            Updated {formatDate(new Date(NOW.updated))}
+          </p>
         </div>
-      </section>
-    )
-  }
 
-  <section class="mx-auto max-w-3xl px-6 py-16">
-    <div
-      class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center font-mono text-sm"
-    >
-      <a
-        href="/series"
-        class="text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--accent)]"
-      >
-        Series &rarr;
-      </a>
-      <a
-        href="/timeline"
-        class="text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--accent)]"
-      >
-        Timeline &rarr;
-      </a>
-      <a
-        href="/tags"
-        class="text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--accent)]"
-      >
-        Tags &rarr;
-      </a>
-      <a
-        href="/about"
-        class="text-[var(--fg-muted)] no-underline transition-colors hover:text-[var(--accent)]"
-      >
-        About &rarr;
-      </a>
+        {
+          threads.length > 0 && (
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+              <div class="flex items-center justify-between">
+                <p class="font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">
+                  Threads
+                </p>
+                <a
+                  href="/threads"
+                  class="text-xs text-[var(--fg-muted)] no-underline hover:text-[var(--accent)]"
+                >
+                  &rarr;
+                </a>
+              </div>
+              <ul class="mt-3 space-y-2">
+                {threads.map(({ name, slug, count }) => (
+                  <li>
+                    <a
+                      href={`/threads/${slug}`}
+                      class="flex items-baseline justify-between gap-2 text-sm text-[var(--fg)] no-underline hover:text-[var(--accent)]"
+                    >
+                      <span class="truncate">{name}</span>
+                      <span class="shrink-0 font-mono text-xs text-[var(--fg-muted)]">{count}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          recentTimeline.length > 0 && (
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+              <div class="flex items-center justify-between">
+                <p class="font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">
+                  Timeline
+                </p>
+                <a
+                  href="/timeline"
+                  class="text-xs text-[var(--fg-muted)] no-underline hover:text-[var(--accent)]"
+                >
+                  &rarr;
+                </a>
+              </div>
+              <ol class="mt-3 space-y-3 border-l border-[var(--border)] pl-3">
+                {recentTimeline.map((entry) => (
+                  <li>
+                    <time class="block font-mono text-[0.7rem] text-[var(--fg-muted)]">
+                      {formatDate(entry.data.date)}
+                    </time>
+                    <p class="mt-0.5 text-sm text-[var(--fg)]">{entry.data.title}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )
+        }
+      </aside>
     </div>
-  </section>
+  </div>
 </BaseLayout>

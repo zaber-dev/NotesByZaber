@@ -24,11 +24,11 @@ const { slug } = Astro.params;
 
 <BaseLayout
   title={name}
-  description={`Read the "${name}" series from start to finish.`}
-  path={`/series/${slug}`}
+  description={`Read the "${name}" thread from start to finish.`}
+  path={`/threads/${slug}`}
 >
   <section class="mx-auto max-w-3xl px-6 py-12 sm:py-16">
-    <p class="font-mono text-sm text-[var(--accent)]">Series</p>
+    <p class="font-mono text-sm text-[var(--accent)]">Thread</p>
     <h1
       class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)]"
     >
@@ -39,7 +39,7 @@ const { slug } = Astro.params;
     <ol class="mt-10 space-y-4">
       {
         articles.map((article) => (
-          <li class="flex gap-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+          <li class="flex gap-4 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
             <span class="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--accent)]">
               {String(article.data.series?.part).padStart(2, "0")}
             </span>

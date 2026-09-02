@@ -6,30 +6,30 @@ const series = await getAllSeries();
 ---
 
 <BaseLayout
-  title="Series"
+  title="Threads"
   description="Multi-part deep dives — read in order, one release at a time."
-  path="/series"
+  path="/threads"
 >
-  <section class="mx-auto max-w-5xl px-6 py-12 sm:py-16">
-    <p class="font-mono text-sm text-[var(--accent)]">{series.length} series</p>
+  <section class="mx-auto max-w-3xl px-6 py-12 sm:py-16">
+    <p class="font-mono text-sm text-[var(--accent)]">{series.length} threads</p>
     <h1
-      class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)]"
+      class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
     >
-      Series
+      Threads
     </h1>
     <p class="mt-3 max-w-2xl text-[var(--fg-muted)]">
-      Some topics need more than one sitting. These are the multi-part deep dives, meant to be read
-      in order.
+      Some topics need more than one sitting — these are the ones I picked back up across multiple
+      pieces, meant to be read in order.
     </p>
 
     <ul
-      class="mt-10 divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]"
+      class="mt-10 divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)]"
     >
       {
         series.map(({ name, slug, count }) => (
           <li>
             <a
-              href={`/series/${slug}`}
+              href={`/threads/${slug}`}
               class="flex items-center justify-between gap-4 px-6 py-5 no-underline transition-colors hover:bg-[var(--code-bg)]"
             >
               <span class="font-[family-name:var(--font-display)] text-lg font-medium text-[var(--fg)]">

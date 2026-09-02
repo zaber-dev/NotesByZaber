@@ -53,11 +53,25 @@ function gravatarUrl(email: string, size = 200): string {
 export const AUTHOR_AVATAR_URL = gravatarUrl(AUTHOR.email);
 
 export const NAV_LINKS = [
-  { href: "/articles", label: "Articles" },
-  { href: "/series", label: "Series" },
+  { href: "/notes", label: "Notes" },
+  { href: "/threads", label: "Threads" },
   { href: "/timeline", label: "Timeline" },
+  { href: "/now", label: "Now" },
   { href: "/about", label: "About" },
 ];
+
+/**
+ * The /now page — a short, dated statement of what's currently going on.
+ * A convention from nownownow.com: update it every so often, don't overthink it.
+ */
+export const NOW = {
+  updated: "2026-09-01",
+  items: [
+    "Building the engine behind this site — an Astro template for people who'd rather write Markdown than fight a CMS.",
+    "Working through a distributed-systems reading list; the cache series in /notes is a byproduct of that.",
+    "Open to interesting conversations about product engineering — reach out via the links below.",
+  ],
+};
 
 export const FOOTER_CREDIT = {
   text: "Design & code originally built for",

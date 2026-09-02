@@ -16,15 +16,22 @@ database, no server.
 
 ## Features
 
-- **Markdown-first authoring** — every article is one `.md` file with typed
+- **An explorer, not a header** — navigation is a persistent sidebar that
+  mirrors the real folder structure of your notes (like an editor's file
+  tree), not a row of links stacked over a marketing hero.
+- **Markdown-first authoring** — every note is one `.md` file with typed
   frontmatter. No admin panel, no database; git _is_ the CMS.
-- **Folders as categories** — an article's location on disk _is_ its
-  category. Nested folders become nested categories automatically.
-- **Series support** — group multi-part articles with a `series` field and
-  get automatic ordering, a series index, and prev/next navigation.
+- **Folders as shelves** — a note's location on disk _is_ its shelf
+  (category). Nested folders become nested shelves automatically, rendered
+  live in the sidebar.
+- **Threads** — group multi-part notes with a `series` field and get
+  automatic ordering, a threads index, and prev/next navigation.
+- **A `/now` page** — a short, dated statement of what's currently going
+  on, in the spirit of [nownownow.com](https://nownownow.com/about) — not
+  something most blog templates ship with.
 - **Full SEO stack** — canonical URLs, Open Graph & Twitter Card metadata,
   `BlogPosting`/`BreadcrumbList`/`Person`/`WebSite` JSON-LD, sitemap, RSS
-  feed, and per-article SEO overrides.
+  feed, and per-note SEO overrides.
 - **Built for speed** — Astro ships zero client-side JavaScript by default;
   fonts are self-hosted variable fonts; images are optimized at build time.
   Nothing renders on a server at request time.
@@ -33,12 +40,12 @@ database, no server.
   chronological life-and-work timeline from a single data file.
 - **Light & dark mode** — a flicker-free theme toggle with a single warm
   accent color, tuned separately for both themes.
-- **Content lives in its own branch** — articles publish from the `content`
+- **Content lives in its own branch** — notes publish from the `content`
   branch (just `.md`/`.json`, no engine code) and auto-trigger a full
   static rebuild + deploy, so writing never touches build tooling.
 - **Distinctive typography** — a serif display face for headings, a clean
-  sans body face, and a monospace face for metadata and code — not the
-  default "blog theme" look.
+  sans body face, a monospace face for metadata and code, drop caps and
+  pull quotes on long-form notes — not the default "blog theme" look.
 - **Beautiful code blocks** — syntax highlighting via [Expressive Code](https://expressive-code.com/),
   themed to match the site.
 
@@ -101,14 +108,15 @@ branch.
 
 Article files belong on the `content` branch, structured exactly like
 `src/content/articles/` below (that branch's root _is_ the content root —
-no `src/content/` prefix there). The folder path becomes the category:
+no `src/content/` prefix there). The folder path becomes the shelf
+(category), and shows up live in the sidebar's file tree:
 
 ```
 src/content/articles/
 ├── engineering/
-│   ├── why-i-stopped-writing-clever-code.md      -> /articles/engineering/why-i-stopped-writing-clever-code
+│   ├── why-i-stopped-writing-clever-code.md      -> /notes/engineering/why-i-stopped-writing-clever-code
 │   └── databases/
-│       └── indexing-101.md                       -> category "engineering/databases"
+│       └── indexing-101.md                       -> shelf "engineering/databases"
 ├── career/
 │   └── what-nobody-tells-you-about-freelancing.md
 └── life/
@@ -141,11 +149,12 @@ seo: # optional — overrides for search/social only
 Your article body, in Markdown, starts here.
 ```
 
-- **Category** comes entirely from the folder — there's no `category` field
-  to keep in sync.
+- **Shelf** comes entirely from the folder — there's no `category` field
+  to keep in sync, and it appears in the sidebar tree automatically.
 - **Tags** get automatic index pages at `/tags/<tag>`.
-- **Series** parts are automatically ordered by `part` and linked with
-  prev/next navigation; the series itself gets an index at `/series/<slug>`.
+- **Threads** (multi-part notes) are automatically ordered by `part` and
+  linked with prev/next navigation; the thread itself gets an index at
+  `/threads/<slug>`.
 - **Reading time** is computed automatically from the article body — nothing
   to fill in.
 - Cover images go through Astro's built-in image optimization
@@ -187,15 +196,21 @@ To use this template for your own subdomain:
 
 ```
 src/
-├── components/       Reusable UI: header, footer, article card, SEO tags, TOC…
+├── components/
+│   ├── Sidebar.astro       The persistent app-shell nav + file-tree explorer
+│   ├── CategoryTree.astro  Recursive shelf tree used inside Sidebar
+│   ├── ArticleRow.astro    Editorial index-list row (notes listings)
+│   ├── FeaturedArticle.astro
+│   └── …                   SEO tags, TOC, thread nav, tag pills, etc.
 ├── content/
 │   ├── articles/      Synced from the `content` branch — gitignored here
 │   └── timeline/      Synced from the `content` branch — gitignored here
 ├── content.config.ts  Zod schemas for both collections
-├── layouts/           BaseLayout (every page) and ArticleLayout (articles)
-├── pages/             File-based routing — see astro.build/en/basics/astro-pages
+├── layouts/           BaseLayout (the app shell) and ArticleLayout (notes)
+├── pages/             File-based routing: /notes, /threads, /shelves,
+│                      /timeline, /now, /tags, /about
 ├── styles/            global.css — theme tokens, typography, dark mode
-├── utils/             Content queries (categories, tags, series) and SEO helpers
+├── utils/             Content queries (shelves, tags, threads) and SEO helpers
 └── consts.ts          Site-wide config — the one file most forks need to edit
 ```
 
