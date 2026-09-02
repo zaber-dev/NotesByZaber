@@ -1,64 +1,24 @@
 name: Deploy to GitHub Pages
 
-# This is a copy of the same file on `main` — see the comment there. GitHub
-# only fires a branch's `push` triggers using the workflow file that exists
-# on THAT branch, so `content` needs its own copy of this file for pushing
-# here to actually kick off a deploy at all, even though every step below
-# still runs against `main`'s code (see "Checkout engine (main)"). Keep
-# this file identical to main's; if you change one, change both.
+# Article content lives here; the engine (and this workflow's real logic)
+# lives on `main` — see the comment on main's copy of this file. This
+# branch can't build+deploy itself: the github-pages deploy environment
+# only allows deployments triggered from `main`, and a push here isn't
+# one. So instead of duplicating the build+deploy job, this just asks
+# main's workflow to run, as a main-triggered run, which is what's
+# actually allowed to deploy.
 on:
   push:
-    branches: [main, content]
-  workflow_dispatch:
+    branches: [content]
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  actions: write
 
 jobs:
-  build:
+  trigger-main-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout engine (main)
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Sync content from the content branch
-        run: npm run sync:content
-
-      - name: Build
-        run: npm run build
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Dispatch main's deploy workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main
