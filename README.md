@@ -93,12 +93,14 @@ This repo deliberately splits in two:
   (the `/now` page), and `about.md` (the `/about` page body). No engine
   code, nothing to build.
 
-Publishing is just committing a `.md` file to the `content` branch — pushing
-it triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml),
-which checks out `main`, runs `npm run sync:content` to pull the latest
-content branch into `src/content/`, statically builds the whole site, and
-deploys it. Pushing to `main` does the same. Either way, the live site is a
-fully pre-rendered static build — this is _not_ a client-side fetch of raw
+Publishing is just committing a `.md` file to the `content` branch —
+pushing it asks [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)
+on `main` to run (see [Deploying to your own domain](#deploying-to-your-own-domain)
+for why `content` can't just run it directly). That workflow checks out
+`main`, runs `npm run sync:content` to pull the latest content branch into
+`src/content/`, statically builds the whole site, and deploys it. Pushing
+to `main` does the same, directly. Either way, the live site is a fully
+pre-rendered static build — this is _not_ a client-side fetch of raw
 Markdown at page-load, which would break the SEO and zero-JS performance
 this template is built around. The trade-off is a short, fully automatic
 CI delay (well under a minute) between pushing an article and seeing it
@@ -177,8 +179,14 @@ because these are one-line milestones, not articles.
 ## Deploying to your own domain
 
 This repo deploys itself via [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)
-on every push to `main` _or_ `content`, using GitHub's native Pages Actions
-(no `gh-pages` branch, no third-party action).
+on every push to `main`, using GitHub's native Pages Actions (no `gh-pages`
+branch, no third-party action). A push to `content` doesn't deploy
+directly — GitHub Pages' deploy environment only allows deployments
+triggered from `main`, so `content` carries its own tiny workflow (also at
+`.github/workflows/deploy.yml`, but not identical — see the comments in
+both files) that just asks `main`'s workflow to run via `workflow_dispatch`.
+Either way, pushing to either branch ends in a build that always runs
+against `main`'s code with whatever is currently on `content` synced in.
 
 To use this template for your own subdomain:
 
@@ -214,7 +222,8 @@ src/
 │   ├── FeaturedArticle.astro
 │   ├── ShareButtons.astro    X/LinkedIn/Reddit + copy-link, on each note
 │   ├── RelatedArticles.astro "Keep reading" — ranked by shared tags/category
-│   ├── Comments.astro        Free Comments embed (data-site-key)
+│   ├── Comments.astro        Free Comments embed (site.json's commentsSiteKey)
+│   ├── GoogleAnalytics.astro gtag.js (site.json's googleAnalyticsId)
 │   ├── BackToTop.astro       Small floating scroll-to-top button
 │   └── …                     SEO tags, TOC, thread nav, tag pills, etc.
 ├── content/
