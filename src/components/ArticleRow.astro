@@ -27,17 +27,14 @@ const readingMinutes = estimateReadingTime(article.body ?? "");
     </span>
 
     <div class="min-w-0 flex-1">
-      <div
-        class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-[var(--fg-muted)]"
-      >
+      <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--fg-muted)]">
         {
           category && (
-            <span class="text-[var(--accent)]">
+            <span class="eyebrow-pill">
               {category.split("/").map(formatCategoryLabel).join(" / ")}
             </span>
           )
         }
-        <span aria-hidden="true">·</span>
         <time datetime={article.data.date.toISOString()}>{formatDateShort(article.data.date)}</time>
         <span aria-hidden="true">·</span>
         <span>{readingMinutes} min read</span>
@@ -54,7 +51,7 @@ const readingMinutes = estimateReadingTime(article.body ?? "");
       </div>
 
       <h3
-        class="mt-2 font-[family-name:var(--font-display)] text-2xl leading-snug font-semibold text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] sm:text-[1.75rem]"
+        class="mt-2.5 font-[family-name:var(--font-display)] text-2xl leading-snug font-bold tracking-tight text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] sm:text-[1.75rem]"
       >
         {article.data.title}
       </h3>

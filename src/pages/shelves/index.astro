@@ -1,0 +1,59 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getCategoryTree } from "@/utils/content";
+
+const tree = await getCategoryTree();
+---
+
+<BaseLayout title="Shelves" description="Browse every note by shelf (category)." path="/shelves">
+  <section class="mx-auto max-w-3xl px-6 py-14 text-center sm:py-20">
+    <span class="eyebrow-pill">Browse</span>
+    <h1
+      class="mt-4 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl"
+    >
+      Shelves
+    </h1>
+    <p class="mx-auto mt-3 max-w-xl text-[var(--fg-muted)]">
+      Every note lives on a shelf — its folder on disk. Nested folders become nested shelves.
+    </p>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-6 pb-20">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        tree.map((node) => (
+          <a
+            href={`/shelves/${node.slug}`}
+            class="group rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6 no-underline transition-colors hover:border-[var(--accent)]/40"
+          >
+            <div class="flex items-center justify-between">
+              <span class="eyebrow-pill">
+                {node.count} note{node.count === 1 ? "" : "s"}
+              </span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4 text-[var(--fg-muted)] transition-all group-hover:translate-x-1 group-hover:text-[var(--accent)]"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </div>
+            <h2 class="mt-4 font-[family-name:var(--font-display)] text-xl font-extrabold text-[var(--fg)] group-hover:text-[var(--accent)]">
+              {node.label}
+            </h2>
+            {node.children.length > 0 && (
+              <p class="mt-1 text-sm text-[var(--fg-muted)]">
+                {node.children.length} sub-shelf{node.children.length === 1 ? "" : "es"}
+              </p>
+            )}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

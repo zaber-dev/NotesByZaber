@@ -17,34 +17,32 @@ const categories = await getAllCategories();
   description="Every note, newest first — filter by shelf or search by keyword."
   path="/notes"
 >
-  <section class="mx-auto max-w-3xl px-6 py-12 sm:py-16">
-    <header class="max-w-2xl">
-      <p class="font-mono text-sm text-[var(--accent)]">{articles.length} notes</p>
-      <h1
-        class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
-      >
-        All notes
-      </h1>
-      <p class="mt-3 text-[var(--fg-muted)]">
-        Everything I've written, in one place. Filter by shelf or search by keyword — it all happens
-        instantly, right here.
-      </p>
-    </header>
+  <section class="mx-auto max-w-3xl px-6 py-12 text-center sm:py-16">
+    <span class="eyebrow-pill">{articles.length} notes</span>
+    <h1
+      class="mt-4 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl"
+    >
+      All notes
+    </h1>
+    <p class="mx-auto mt-3 max-w-xl text-[var(--fg-muted)]">
+      Everything I've written, in one place. Filter by shelf or search by keyword — it all happens
+      instantly, right here.
+    </p>
 
-    <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div class="relative w-full sm:max-w-xs">
+    <div class="mt-8 flex flex-col items-center gap-4">
+      <div class="relative w-full max-w-xs">
         <input
           id="article-search"
           type="search"
           placeholder="Search notes…"
-          class="w-full rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 text-sm text-[var(--fg)] outline-none placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)]"
+          class="w-full rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-2 text-sm text-[var(--fg)] outline-none placeholder:text-[var(--fg-muted)] focus:border-[var(--accent)]"
         />
       </div>
-      <div class="flex flex-wrap gap-2" id="category-filters">
+      <div class="flex flex-wrap justify-center gap-2" id="category-filters">
         <button
           type="button"
           data-category="all"
-          class="filter-chip rounded-md border border-[var(--accent)] bg-[var(--accent)] px-3.5 py-1.5 font-mono text-xs text-[var(--accent-contrast)]"
+          class="filter-chip rounded-full border border-[var(--accent)] bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-contrast)]"
         >
           All
         </button>
@@ -53,7 +51,7 @@ const categories = await getAllCategories();
             <button
               type="button"
               data-category={category}
-              class="filter-chip rounded-md border border-[var(--border)] px-3.5 py-1.5 font-mono text-xs text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              class="filter-chip rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--fg-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               {category.split("/").map(formatCategoryLabel).join(" / ")}
             </button>
@@ -61,7 +59,9 @@ const categories = await getAllCategories();
         }
       </div>
     </div>
+  </section>
 
+  <section class="mx-auto max-w-3xl px-6 pb-16">
     <div id="article-grid" class="mt-6">
       {
         articles.map((article, index) => (

@@ -26,21 +26,22 @@ const label = category.split("/").map(formatCategoryLabel).join(" / ");
   title={`${label} shelf`}
   description={`Every note filed under ${label} on Zaber's Note.`}
   path={`/shelves/${category}`}
-  activeCategorySlug={category}
 >
-  <section class="mx-auto max-w-3xl px-6 py-12 sm:py-16">
-    <p class="font-mono text-sm text-[var(--accent)]">Shelf</p>
+  <section class="mx-auto max-w-3xl px-6 py-12 text-center sm:py-16">
+    <a href="/shelves" class="text-sm text-[var(--fg-muted)] no-underline hover:underline">
+      &larr; All shelves
+    </a>
+    <span class="eyebrow-pill mt-4 block w-fit mx-auto"
+      >{articles.length} note{articles.length === 1 ? "" : "s"}</span
+    >
     <h1
-      class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
+      class="mt-4 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl"
     >
       {label}
     </h1>
-    <p class="mt-3 text-[var(--fg-muted)]">
-      {articles.length} note{articles.length === 1 ? "" : "s"}
-    </p>
+  </section>
 
-    <div class="mt-8">
-      {articles.map((article, index) => <ArticleRow article={article} index={index} />)}
-    </div>
+  <section class="mx-auto max-w-3xl px-6 pb-16">
+    {articles.map((article, index) => <ArticleRow article={article} index={index} />)}
   </section>
 </BaseLayout>

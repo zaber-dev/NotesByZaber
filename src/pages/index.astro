@@ -4,10 +4,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import ArticleRow from "@/components/ArticleRow.astro";
 import FeaturedArticle from "@/components/FeaturedArticle.astro";
 import TagPill from "@/components/TagPill.astro";
-import { NOW, SITE } from "@/consts";
+import { AUTHOR_AVATAR_URL, NOW, SITE } from "@/consts";
 import {
   formatDate,
   getAllArticles,
+  getAllCategories,
   getAllSeries,
   getAllTags,
   getFeaturedArticles,
@@ -18,144 +19,191 @@ const allArticles = await getAllArticles();
 const featured = (await getFeaturedArticles()).slice(0, 1)[0] ?? allArticles[0];
 const latest = allArticles.filter((a) => a.id !== featured?.id).slice(0, 6);
 const topTags = (await getAllTags()).slice(0, 8);
-const threads = (await getAllSeries()).slice(0, 4);
-const recentTimeline = (await getCollection("timeline"))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+const categories = await getAllCategories();
+const threads = await getAllSeries();
+const timelineCount = (await getCollection("timeline")).length;
 ---
 
 <BaseLayout title={SITE.title} description={SITE.description} path="/" jsonLd={websiteJsonLd()}>
-  <div class="mx-auto max-w-6xl px-6 py-10 sm:py-14">
-    <header class="max-w-2xl">
+  <section class="border-b border-[var(--border)] bg-[var(--bg-muted)]">
+    <div class="mx-auto max-w-3xl px-6 py-16 text-center sm:py-24">
+      <img
+        src={AUTHOR_AVATAR_URL}
+        alt=""
+        width="64"
+        height="64"
+        class="animate-fade-up mx-auto size-16 rounded-full border border-[var(--border)] object-cover"
+      />
       <h1
-        class="font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
+        class="animate-fade-up mt-6 font-[family-name:var(--font-display)] text-5xl leading-[1.02] font-extrabold tracking-tight text-[var(--fg)] sm:text-6xl"
+        style="animation-delay: 0.05s"
       >
         {SITE.title}
       </h1>
-      <p class="mt-3 text-lg leading-relaxed text-[var(--fg-muted)]">
+      <p
+        class="animate-fade-up mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[var(--fg-muted)]"
+        style="animation-delay: 0.1s"
+      >
         {SITE.tagline}.
       </p>
+
+      <div
+        class="animate-fade-up mt-8 flex flex-wrap items-center justify-center gap-3"
+        style="animation-delay: 0.15s"
+      >
+        <a
+          href="/notes"
+          class="rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] no-underline shadow-[0_8px_20px_-8px_var(--accent)] transition hover:-translate-y-px active:translate-y-0"
+        >
+          Read the notes
+        </a>
+        <a
+          href="/now"
+          class="rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-6 py-2.5 text-sm font-semibold text-[var(--fg)] no-underline transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          What I'm doing now
+        </a>
+      </div>
+
       {
         topTags.length > 0 && (
-          <div class="mt-5 flex flex-wrap gap-2">
+          <div
+            class="animate-fade-up mt-9 flex flex-wrap items-center justify-center gap-2"
+            style="animation-delay: 0.2s"
+          >
             {topTags.map(({ tag, count }) => (
               <TagPill tag={tag} count={count} />
             ))}
           </div>
         )
       }
-    </header>
+    </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
-      <div class="min-w-0">
-        {
-          featured && (
-            <div class="mb-10">
-              <p class="mb-4 font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">
-                Start here
-              </p>
-              <FeaturedArticle article={featured} />
-            </div>
-          )
-        }
-
-        {
-          latest.length > 0 && (
-            <div>
-              <div class="flex items-end justify-between gap-4">
-                <h2 class="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--fg)]">
-                  Latest notes
-                </h2>
-                <a href="/notes" class="text-sm font-medium no-underline hover:underline">
-                  View all &rarr;
-                </a>
-              </div>
-              <div class="mt-1">
-                {latest.map((article, index) => (
-                  <ArticleRow article={article} index={index} />
-                ))}
-              </div>
-            </div>
-          )
-        }
+    <div class="border-t border-[var(--border)]">
+      <div class="mx-auto grid max-w-3xl grid-cols-3 divide-x divide-[var(--border)] text-center">
+        <a
+          href="/notes"
+          class="px-4 py-6 no-underline transition-colors hover:bg-[var(--bg-elevated)]"
+        >
+          <p
+            class="font-[family-name:var(--font-display)] text-3xl font-extrabold text-[var(--accent)]"
+          >
+            {allArticles.length}
+          </p>
+          <p class="mt-1 text-xs text-[var(--fg-muted)]">Notes</p>
+        </a>
+        <a
+          href="/shelves"
+          class="px-4 py-6 no-underline transition-colors hover:bg-[var(--bg-elevated)]"
+        >
+          <p
+            class="font-[family-name:var(--font-display)] text-3xl font-extrabold text-[var(--accent)]"
+          >
+            {categories.length}
+          </p>
+          <p class="mt-1 text-xs text-[var(--fg-muted)]">Shelves</p>
+        </a>
+        <a
+          href="/timeline"
+          class="px-4 py-6 no-underline transition-colors hover:bg-[var(--bg-elevated)]"
+        >
+          <p
+            class="font-[family-name:var(--font-display)] text-3xl font-extrabold text-[var(--accent)]"
+          >
+            {timelineCount}
+          </p>
+          <p class="mt-1 text-xs text-[var(--fg-muted)]">Timeline entries</p>
+        </a>
       </div>
+    </div>
+  </section>
 
-      <aside class="flex flex-col gap-6 lg:sticky lg:top-6 lg:h-fit">
-        <div class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
-          <div class="flex items-center justify-between">
-            <p class="font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">Now</p>
-            <a
-              href="/now"
-              class="text-xs text-[var(--fg-muted)] no-underline hover:text-[var(--accent)]"
-            >
-              &rarr;
+  {
+    featured && (
+      <section class="mx-auto max-w-5xl px-6 py-14">
+        <span class="eyebrow-pill">Start here</span>
+        <div class="mt-5">
+          <FeaturedArticle article={featured} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    latest.length > 0 && (
+      <section class="border-t border-[var(--border)] bg-[var(--bg-muted)]">
+        <div class="mx-auto max-w-3xl px-6 py-16">
+          <div class="flex items-end justify-between gap-4">
+            <h2 class="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight text-[var(--fg)]">
+              Latest notes
+            </h2>
+            <a href="/notes" class="text-sm font-semibold no-underline hover:underline">
+              View all &rarr;
             </a>
           </div>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--fg)]">{NOW.items[0]}</p>
-          <p class="mt-3 text-xs text-[var(--fg-muted)]">
-            Updated {formatDate(new Date(NOW.updated))}
-          </p>
+          <div class="mt-1">
+            {latest.map((article, index) => (
+              <ArticleRow article={article} index={index} />
+            ))}
+          </div>
         </div>
+      </section>
+    )
+  }
 
-        {
-          threads.length > 0 && (
-            <div class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
-              <div class="flex items-center justify-between">
-                <p class="font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">
-                  Threads
-                </p>
-                <a
-                  href="/threads"
-                  class="text-xs text-[var(--fg-muted)] no-underline hover:text-[var(--accent)]"
-                >
-                  &rarr;
-                </a>
-              </div>
-              <ul class="mt-3 space-y-2">
-                {threads.map(({ name, slug, count }) => (
-                  <li>
-                    <a
-                      href={`/threads/${slug}`}
-                      class="flex items-baseline justify-between gap-2 text-sm text-[var(--fg)] no-underline hover:text-[var(--accent)]"
-                    >
-                      <span class="truncate">{name}</span>
-                      <span class="shrink-0 font-mono text-xs text-[var(--fg-muted)]">{count}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
+  <section class="mx-auto max-w-5xl px-6 py-16">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6">
+        <span class="eyebrow-pill">Now</span>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--fg)]">{NOW.items[0]}</p>
+        <p class="mt-3 text-xs text-[var(--fg-muted)]">
+          Updated {formatDate(new Date(NOW.updated))}
+        </p>
+        <a
+          href="/now"
+          class="mt-3 inline-block text-sm font-semibold text-[var(--accent)] no-underline hover:underline"
+        >
+          Read more &rarr;
+        </a>
+      </div>
 
-        {
-          recentTimeline.length > 0 && (
-            <div class="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
-              <div class="flex items-center justify-between">
-                <p class="font-mono text-xs tracking-wide text-[var(--fg-muted)] uppercase">
-                  Timeline
-                </p>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6">
+        <span class="eyebrow-pill">Threads</span>
+        <ul class="mt-3 space-y-2">
+          {
+            threads.slice(0, 3).map(({ name, slug, count }) => (
+              <li>
                 <a
-                  href="/timeline"
-                  class="text-xs text-[var(--fg-muted)] no-underline hover:text-[var(--accent)]"
+                  href={`/threads/${slug}`}
+                  class="flex items-baseline justify-between gap-2 text-sm text-[var(--fg)] no-underline hover:text-[var(--accent)]"
                 >
-                  &rarr;
+                  <span class="truncate">{name}</span>
+                  <span class="shrink-0 text-xs text-[var(--fg-muted)]">{count}</span>
                 </a>
-              </div>
-              <ol class="mt-3 space-y-3 border-l border-[var(--border)] pl-3">
-                {recentTimeline.map((entry) => (
-                  <li>
-                    <time class="block font-mono text-[0.7rem] text-[var(--fg-muted)]">
-                      {formatDate(entry.data.date)}
-                    </time>
-                    <p class="mt-0.5 text-sm text-[var(--fg)]">{entry.data.title}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )
-        }
-      </aside>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href="/threads"
+          class="mt-3 inline-block text-sm font-semibold text-[var(--accent)] no-underline hover:underline"
+        >
+          Browse threads &rarr;
+        </a>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6">
+        <span class="eyebrow-pill">Timeline</span>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--fg)]">
+          The path so far — work, projects, and milestones, in order.
+        </p>
+        <a
+          href="/timeline"
+          class="mt-3 inline-block text-sm font-semibold text-[var(--accent)] no-underline hover:underline"
+        >
+          See the timeline &rarr;
+        </a>
+      </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>

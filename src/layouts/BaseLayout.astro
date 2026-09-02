@@ -1,5 +1,5 @@
 ---
-import Sidebar from "@/components/Sidebar.astro";
+import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import SEO from "@/components/SEO.astro";
 import { FAVICON_URL, SITE } from "@/consts";
@@ -16,10 +16,9 @@ interface Props {
   modifiedTime?: Date;
   tags?: string[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  activeCategorySlug?: string;
 }
 
-const { path = Astro.url.pathname, activeCategorySlug, ...seoProps } = Astro.props;
+const { path = Astro.url.pathname, ...seoProps } = Astro.props;
 ---
 
 <!doctype html>
@@ -50,19 +49,17 @@ const { path = Astro.url.pathname, activeCategorySlug, ...seoProps } = Astro.pro
       })();
     </script>
   </head>
-  <body class="min-h-screen">
+  <body class="flex min-h-screen flex-col">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-[var(--accent-contrast)]"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-[var(--accent-contrast)]"
     >
       Skip to content
     </a>
-    <Sidebar activeCategorySlug={activeCategorySlug} />
-    <div class="flex min-h-screen flex-col lg:pl-72">
-      <main id="main" class="flex-1 pt-16 lg:pt-0">
-        <slot />
-      </main>
-      <Footer />
-    </div>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

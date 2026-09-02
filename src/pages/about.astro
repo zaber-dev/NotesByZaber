@@ -8,21 +8,21 @@ import { AUTHOR, AUTHOR_AVATAR_URL, SITE } from "@/consts";
   description={`About ${AUTHOR.name} and why ${SITE.title} exists.`}
   path="/about"
 >
-  <section class="mx-auto max-w-2xl px-6 py-12 sm:py-16">
+  <section class="mx-auto max-w-2xl px-6 py-12 text-center sm:py-16">
     <img
       src={AUTHOR_AVATAR_URL}
       alt={AUTHOR.name}
       width="96"
       height="96"
-      class="size-24 rounded-full border border-[var(--border)] object-cover"
+      class="mx-auto size-24 rounded-full border border-[var(--border)] object-cover"
     />
     <h1
-      class="mt-6 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)]"
+      class="mt-6 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-[var(--fg)]"
     >
       About
     </h1>
 
-    <div class="prose-article mt-6">
+    <div class="prose-article mt-6 text-left">
       <p>
         I'm {AUTHOR.name} — {AUTHOR.bio}
       </p>

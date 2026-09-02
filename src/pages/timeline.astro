@@ -31,18 +31,18 @@ const TYPE_COLOR: Record<CollectionEntry<"timeline">["data"]["type"], string> = 
   description="A chronological path through the work, projects, and milestones behind this site."
   path="/timeline"
 >
-  <section class="mx-auto max-w-3xl px-6 py-12 sm:py-16">
-    <p class="font-mono text-sm text-[var(--accent)]">Life & work</p>
+  <section class="mx-auto max-w-3xl px-6 py-12 text-center sm:py-16">
+    <span class="eyebrow-pill">Life & work</span>
     <h1
-      class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)]"
+      class="mt-4 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl"
     >
       Timeline
     </h1>
-    <p class="mt-3 max-w-2xl text-[var(--fg-muted)]">
+    <p class="mx-auto mt-3 max-w-xl text-[var(--fg-muted)]">
       The path so far — work, projects, and the moments in between, in chronological order.
     </p>
 
-    <ol class="relative mt-12 border-s-2 border-[var(--border)] ps-8">
+    <ol class="relative mt-12 border-s-2 border-[var(--border)] ps-8 text-left">
       {
         entries.map((entry) => (
           <li class="relative pb-10 last:pb-0">

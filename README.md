@@ -16,14 +16,11 @@ database, no server.
 
 ## Features
 
-- **An explorer, not a header** — navigation is a persistent sidebar that
-  mirrors the real folder structure of your notes (like an editor's file
-  tree), not a row of links stacked over a marketing hero.
 - **Markdown-first authoring** — every note is one `.md` file with typed
   frontmatter. No admin panel, no database; git _is_ the CMS.
 - **Folders as shelves** — a note's location on disk _is_ its shelf
-  (category). Nested folders become nested shelves automatically, rendered
-  live in the sidebar.
+  (category). Nested folders become nested shelves automatically, with a
+  `/shelves` index page for browsing them.
 - **Threads** — group multi-part notes with a `series` field and get
   automatic ordering, a threads index, and prev/next navigation.
 - **A `/now` page** — a short, dated statement of what's currently going
@@ -43,9 +40,9 @@ database, no server.
 - **Content lives in its own branch** — notes publish from the `content`
   branch (just `.md`/`.json`, no engine code) and auto-trigger a full
   static rebuild + deploy, so writing never touches build tooling.
-- **Distinctive typography** — a serif display face for headings, a clean
-  sans body face, a monospace face for metadata and code, drop caps and
-  pull quotes on long-form notes — not the default "blog theme" look.
+- **Bold, confident typography** — a heavy grotesque display face for
+  headings, pill badges instead of mono labels, and a real reading column —
+  not the default "blog theme" look.
 - **Beautiful code blocks** — syntax highlighting via [Expressive Code](https://expressive-code.com/),
   themed to match the site.
 
@@ -109,7 +106,7 @@ branch.
 Article files belong on the `content` branch, structured exactly like
 `src/content/articles/` below (that branch's root _is_ the content root —
 no `src/content/` prefix there). The folder path becomes the shelf
-(category), and shows up live in the sidebar's file tree:
+(category), and shows up automatically on the `/shelves` index:
 
 ```
 src/content/articles/
@@ -150,7 +147,7 @@ Your article body, in Markdown, starts here.
 ```
 
 - **Shelf** comes entirely from the folder — there's no `category` field
-  to keep in sync, and it appears in the sidebar tree automatically.
+  to keep in sync, and it appears on `/shelves` automatically.
 - **Tags** get automatic index pages at `/tags/<tag>`.
 - **Threads** (multi-part notes) are automatically ordered by `part` and
   linked with prev/next navigation; the thread itself gets an index at
@@ -197,8 +194,7 @@ To use this template for your own subdomain:
 ```
 src/
 ├── components/
-│   ├── Sidebar.astro       The persistent app-shell nav + file-tree explorer
-│   ├── CategoryTree.astro  Recursive shelf tree used inside Sidebar
+│   ├── Header.astro        Top nav — pill links, theme toggle
 │   ├── ArticleRow.astro    Editorial index-list row (notes listings)
 │   ├── FeaturedArticle.astro
 │   └── …                   SEO tags, TOC, thread nav, tag pills, etc.
@@ -206,7 +202,7 @@ src/
 │   ├── articles/      Synced from the `content` branch — gitignored here
 │   └── timeline/      Synced from the `content` branch — gitignored here
 ├── content.config.ts  Zod schemas for both collections
-├── layouts/           BaseLayout (the app shell) and ArticleLayout (notes)
+├── layouts/           BaseLayout (header/footer shell) and ArticleLayout (notes)
 ├── pages/             File-based routing: /notes, /threads, /shelves,
 │                      /timeline, /now, /tags, /about
 ├── styles/            global.css — theme tokens, typography, dark mode

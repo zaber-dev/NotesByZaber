@@ -13,7 +13,6 @@ import {
   formatDate,
   getArticleUrl,
   getCategoryPath,
-  getCategorySlug,
   slugify,
   type Article,
 } from "@/utils/content";
@@ -26,8 +25,12 @@ interface Props {
 
 const { article, headings } = Astro.props;
 const categoryPath = getCategoryPath(article);
+const category = categoryPath.join("/");
+const categoryLabel = categoryPath.map(formatCategoryLabel).join(" / ");
 const readingMinutes = estimateReadingTime(article.body ?? "");
 const url = getArticleUrl(article);
+const tocHeadingCount = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length;
+const showContextRow = tocHeadingCount > 2 || Boolean(article.data.series);
 
 const breadcrumbs = [
   { name: "Notes", url: "/notes" },
@@ -50,32 +53,32 @@ const breadcrumbs = [
   modifiedTime={article.data.updated}
   tags={article.data.tags}
   jsonLd={[articleJsonLd(article, readingMinutes), breadcrumbJsonLd(breadcrumbs)]}
-  activeCategorySlug={getCategorySlug(article)}
 >
   <ReadingProgress />
 
-  <article class="mx-auto max-w-5xl px-6 py-12 sm:py-16">
-    <nav
-      aria-label="Breadcrumb"
-      class="mb-6 flex flex-wrap items-center gap-1.5 font-mono text-xs text-[var(--fg-muted)]"
-    >
-      {
-        breadcrumbs.slice(0, -1).map((crumb) => (
-          <>
-            <a href={crumb.url} class="no-underline hover:underline">
-              {crumb.name}
-            </a>
-            <span aria-hidden="true">/</span>
-          </>
-        ))
-      }
-      <span class="text-[var(--fg)]">{article.data.title}</span>
-    </nav>
+  <article class="px-6 py-14 sm:py-20">
+    <header class="animate-fade-up mx-auto max-w-3xl text-center">
+      <nav
+        aria-label="Breadcrumb"
+        class="mb-5 flex flex-wrap items-center justify-center gap-1.5 text-xs text-[var(--fg-muted)]"
+      >
+        {
+          breadcrumbs.slice(0, -1).map((crumb) => (
+            <>
+              <a href={crumb.url} class="no-underline hover:underline">
+                {crumb.name}
+              </a>
+              <span aria-hidden="true">/</span>
+            </>
+          ))
+        }
+      </nav>
 
-    <header class="max-w-3xl animate-fade-up">
+      {category && <span class="eyebrow-pill">{categoryLabel}</span>}
+
       {
         article.data.series && (
-          <p class="mb-3 font-mono text-xs font-medium tracking-wide text-[var(--accent)] uppercase">
+          <p class="mt-4 text-sm font-semibold text-[var(--accent)]">
             <a
               href={`/threads/${slugify(article.data.series.name)}`}
               class="no-underline hover:underline"
@@ -86,16 +89,19 @@ const breadcrumbs = [
           </p>
         )
       }
+
       <h1
-        class="font-[family-name:var(--font-display)] text-4xl leading-[1.1] font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
+        class="mt-4 font-[family-name:var(--font-display)] text-4xl leading-[1.08] font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl"
       >
         {article.data.title}
       </h1>
-      <p class="mt-4 text-lg leading-relaxed text-[var(--fg-muted)]">
+      <p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[var(--fg-muted)]">
         {article.data.description}
       </p>
 
-      <div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-[var(--fg-muted)]">
+      <div
+        class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm text-[var(--fg-muted)]"
+      >
         <img
           src={AUTHOR_AVATAR_URL}
           alt=""
@@ -127,33 +133,35 @@ const breadcrumbs = [
           alt={article.data.coverAlt ?? ""}
           width={1200}
           height={630}
-          class="mt-10 w-full rounded-lg border border-[var(--border)] object-cover"
+          class="mx-auto mt-10 w-full max-w-4xl rounded-xl border border-[var(--border)] object-cover"
           priority
         />
       )
     }
 
-    <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
+    <div class="mx-auto mt-10 max-w-3xl">
+      {
+        showContextRow && (
+          <div class="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <TableOfContents headings={headings} />
+            {article.data.series && <SeriesNav article={article} />}
+          </div>
+        )
+      }
+
       <div id="article-content" class="prose-article">
         <slot />
       </div>
 
-      <div class="order-first flex flex-col gap-6 lg:order-last">
-        <div class="lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-6">
-          <TableOfContents headings={headings} />
-          {article.data.series && <SeriesNav article={article} />}
-        </div>
-      </div>
+      {
+        article.data.tags.length > 0 && (
+          <div class="mt-12 flex flex-wrap justify-center gap-2 border-t border-[var(--border)] pt-8">
+            {article.data.tags.map((tag) => (
+              <TagPill tag={tag} />
+            ))}
+          </div>
+        )
+      }
     </div>
-
-    {
-      article.data.tags.length > 0 && (
-        <div class="mt-12 flex flex-wrap gap-2 border-t border-[var(--border)] pt-8">
-          {article.data.tags.map((tag) => (
-            <TagPill tag={tag} />
-          ))}
-        </div>
-      )
-    }
   </article>
 </BaseLayout>

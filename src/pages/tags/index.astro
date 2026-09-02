@@ -6,15 +6,15 @@ import { getAllTags } from "@/utils/content";
 const tags = await getAllTags();
 ---
 
-<BaseLayout title="Tags" description="Browse every article by tag." path="/tags">
-  <section class="mx-auto max-w-5xl px-6 py-12 sm:py-16">
-    <p class="font-mono text-sm text-[var(--accent)]">{tags.length} tags</p>
+<BaseLayout title="Tags" description="Browse every note by tag." path="/tags">
+  <section class="mx-auto max-w-3xl px-6 py-12 text-center sm:py-16">
+    <span class="eyebrow-pill">{tags.length} tags</span>
     <h1
-      class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)]"
+      class="mt-4 font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight text-[var(--fg)] sm:text-5xl"
     >
       Browse by tag
     </h1>
-    <div class="mt-10 flex flex-wrap gap-2.5">
+    <div class="mt-8 flex flex-wrap justify-center gap-2.5">
       {tags.map(({ tag, count }) => <TagPill tag={tag} count={count} size="md" />)}
     </div>
   </section>

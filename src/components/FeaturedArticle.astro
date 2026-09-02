@@ -24,10 +24,10 @@ const url = getArticleUrl(article);
   class="group relative grid gap-8 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-8 no-underline transition-colors hover:border-[var(--accent)]/40 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
 >
   <div class="flex flex-col justify-center">
-    <div class="flex items-center gap-3 font-mono text-xs text-[var(--fg-muted)]">
+    <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--fg-muted)]">
       {
         category && (
-          <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-1 font-medium text-[var(--accent)]">
+          <span class="eyebrow-pill">
             {category.split("/").map(formatCategoryLabel).join(" / ")}
           </span>
         )
@@ -38,7 +38,7 @@ const url = getArticleUrl(article);
     </div>
 
     <h2
-      class="mt-5 font-[family-name:var(--font-display)] text-3xl leading-[1.1] font-semibold tracking-tight text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl"
+      class="mt-5 font-[family-name:var(--font-display)] text-3xl leading-[1.1] font-extrabold tracking-tight text-[var(--fg)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl"
     >
       {article.data.title}
     </h2>

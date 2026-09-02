@@ -1,0 +1,108 @@
+---
+import { LOGO_URL, NAV_LINKS, SITE } from "@/consts";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+
+const { pathname } = Astro.url;
+
+function isActive(href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-[var(--fg)] no-underline"
+    >
+      <img
+        src={LOGO_URL}
+        alt=""
+        width="30"
+        height="30"
+        class="size-[30px] rounded-full border border-[var(--border)] object-cover"
+      />
+      {SITE.title}
+    </a>
+
+    <nav
+      class="hidden items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] p-1 md:flex"
+      aria-label="Primary"
+    >
+      {
+        NAV_LINKS.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? "page" : undefined}
+            class:list={[
+              "rounded-full px-4 py-1.5 text-sm font-medium no-underline transition-colors",
+              isActive(link.href)
+                ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
+                : "text-[var(--fg-muted)] hover:text-[var(--fg)]",
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <ThemeToggle />
+      <a
+        href="/notes"
+        class="hidden rounded-full bg-[var(--accent)] px-4 py-1.5 text-sm font-semibold text-[var(--accent-contrast)] no-underline transition hover:opacity-90 sm:block"
+      >
+        Read the notes
+      </a>
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        class="grid size-9 place-items-center rounded-full border border-[var(--border)] text-[var(--fg-muted)] md:hidden"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="size-4.5"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    aria-label="Primary mobile"
+    class="hidden flex-col gap-1 border-t border-[var(--border)] px-6 py-3 md:hidden"
+  >
+    {
+      NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="rounded-lg px-3 py-2 text-sm font-medium text-[var(--fg-muted)] no-underline hover:bg-[var(--code-bg)] hover:text-[var(--fg)]"
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("mobile-nav-toggle");
+  const menu = document.getElementById("mobile-nav");
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("flex");
+    menu?.classList.toggle("hidden", !isOpen);
+    toggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  });
+</script>
