@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="This page doesn't exist — but plenty of others do."
+  path="/404"
+  noIndex
+>
+  <section class="mx-auto flex max-w-xl flex-col items-start px-6 py-24 text-left">
+    <p class="font-mono text-sm text-[var(--accent)]">404</p>
+    <h1
+      class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)]"
+    >
+      Nothing here.
+    </h1>
+    <p class="mt-3 text-[var(--fg-muted)]">
+      The page you're looking for doesn't exist, or moved. Try the articles index instead.
+    </p>
+    <a
+      href="/"
+      class="mt-6 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] no-underline transition hover:opacity-90"
+    >
+      Back home
+    </a>
+  </section>
+</BaseLayout>

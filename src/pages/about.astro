@@ -1,0 +1,49 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { AUTHOR, AUTHOR_AVATAR_URL, SITE } from "@/consts";
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${AUTHOR.name} and why ${SITE.title} exists.`}
+  path="/about"
+>
+  <section class="mx-auto max-w-2xl px-6 py-12 sm:py-16">
+    <img
+      src={AUTHOR_AVATAR_URL}
+      alt={AUTHOR.name}
+      width="96"
+      height="96"
+      class="size-24 rounded-full border border-[var(--border)] object-cover"
+    />
+    <h1
+      class="mt-6 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)]"
+    >
+      About
+    </h1>
+
+    <div class="prose-article mt-6">
+      <p>
+        I'm {AUTHOR.name} — {AUTHOR.bio}
+      </p>
+      <p>
+        {SITE.title} is where I write down the things I've learned, built, broken, questioned, and eventually
+        figured out. Less a blog, more a running notebook: field notes from real projects, the occasional
+        deep dive, and a timeline of how I got here.
+      </p>
+      <p>
+        This site is open source. If you like the way it looks or works, you're welcome to use it
+        for your own writing — see the
+        {" "}<a href={SITE.repo}>repository</a> for the code, the license, and the one condition attached
+        to reusing it (a small credit back to {SITE.title}).
+      </p>
+      <p>You can find me elsewhere:</p>
+      <ul>
+        <li><a href={AUTHOR.github}>GitHub</a></li>
+        <li><a href={AUTHOR.twitter}>Twitter</a></li>
+        <li><a href={AUTHOR.website}>{AUTHOR.website.replace("https://", "")}</a></li>
+        <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

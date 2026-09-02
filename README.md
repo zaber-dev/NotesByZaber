@@ -1,0 +1,218 @@
+# Zaber's Note
+
+> Things I've learned, built, broken, questioned, and figured out.
+
+**[notes.zaber.dev](https://notes.zaber.dev)**
+
+An open-source, enterprise-grade static blog engine built with [Astro](https://astro.build).
+Write articles as plain Markdown files, organize them into categories with
+folders, and publish to GitHub Pages on your own subdomain — no CMS, no
+database, no server.
+
+<p align="center">
+  <img src=".github/assets/screenshot-light.png" alt="Zaber's Note homepage, light mode" width="49%" />
+  <img src=".github/assets/screenshot-dark.png" alt="Zaber's Note homepage, dark mode" width="49%" />
+</p>
+
+## Features
+
+- **Markdown-first authoring** — every article is one `.md` file with typed
+  frontmatter. No admin panel, no database; git _is_ the CMS.
+- **Folders as categories** — an article's location on disk _is_ its
+  category. Nested folders become nested categories automatically.
+- **Series support** — group multi-part articles with a `series` field and
+  get automatic ordering, a series index, and prev/next navigation.
+- **Full SEO stack** — canonical URLs, Open Graph & Twitter Card metadata,
+  `BlogPosting`/`BreadcrumbList`/`Person`/`WebSite` JSON-LD, sitemap, RSS
+  feed, and per-article SEO overrides.
+- **Built for speed** — Astro ships zero client-side JavaScript by default;
+  fonts are self-hosted variable fonts; images are optimized at build time.
+  Nothing renders on a server at request time.
+- **Reading time, tags, timeline** — reading time is computed from word
+  count, tags get their own index pages, and `/timeline` renders a
+  chronological life-and-work timeline from a single data file.
+- **Light & dark mode** — a flicker-free theme toggle with a single warm
+  accent color, tuned separately for both themes.
+- **Content lives in its own branch** — articles publish from the `content`
+  branch (just `.md`/`.json`, no engine code) and auto-trigger a full
+  static rebuild + deploy, so writing never touches build tooling.
+- **Distinctive typography** — a serif display face for headings, a clean
+  sans body face, and a monospace face for metadata and code — not the
+  default "blog theme" look.
+- **Beautiful code blocks** — syntax highlighting via [Expressive Code](https://expressive-code.com/),
+  themed to match the site.
+
+## Tech stack
+
+[Astro](https://astro.build) · [Tailwind CSS v4](https://tailwindcss.com) ·
+TypeScript · [Expressive Code](https://expressive-code.com) · self-hosted
+[Fontsource](https://fontsource.org) variable fonts · GitHub Actions ·
+GitHub Pages
+
+## Quick start
+
+```bash
+git clone https://github.com/zaber-dev/NotesByZaber.git
+cd NotesByZaber
+npm install
+npm run sync:content   # pulls articles from the `content` branch — see below
+npm run dev
+```
+
+The site runs at `http://localhost:4321`.
+
+| Command                | Purpose                                                          |
+| ---------------------- | ---------------------------------------------------------------- |
+| `npm run dev`          | Local dev server with hot reload (drafts visible)                |
+| `npm run build`        | Type-check and build the production site to `dist/`              |
+| `npm run preview`      | Preview the production build locally                             |
+| `npm run check`        | Run `astro check` (types + diagnostics)                          |
+| `npm run format`       | Format the codebase with Prettier                                |
+| `npm run generate:og`  | Regenerate the default social share image                        |
+| `npm run sync:content` | Pull `src/content/{articles,timeline}` from the `content` branch |
+
+## Two branches: engine and content
+
+This repo deliberately splits in two:
+
+- **`main`** — the Astro engine: components, layouts, styles, config. No
+  article text lives here (`src/content/articles` and `src/content/timeline`
+  are gitignored on this branch, aside from an empty `.gitkeep`).
+- **`content`** — an orphan branch containing _only_ `articles/` and
+  `timeline/timeline.json`. No engine code, nothing to build.
+
+Publishing is just committing a `.md` file to the `content` branch — pushing
+it triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml),
+which checks out `main`, runs `npm run sync:content` to pull the latest
+content branch into `src/content/`, statically builds the whole site, and
+deploys it. Pushing to `main` does the same. Either way, the live site is a
+fully pre-rendered static build — this is _not_ a client-side fetch of raw
+Markdown at page-load, which would break the SEO and zero-JS performance
+this template is built around. The trade-off is a short, fully automatic
+CI delay (well under a minute) between pushing an article and seeing it
+live, instead of no delay at all.
+
+For local writing, `npm run sync:content` (see table above) pulls the
+`content` branch's articles into your working tree — it's gitignored on
+`main`, so nothing you sync gets accidentally committed to the engine
+branch.
+
+## Writing an article
+
+Article files belong on the `content` branch, structured exactly like
+`src/content/articles/` below (that branch's root _is_ the content root —
+no `src/content/` prefix there). The folder path becomes the category:
+
+```
+src/content/articles/
+├── engineering/
+│   ├── why-i-stopped-writing-clever-code.md      -> /articles/engineering/why-i-stopped-writing-clever-code
+│   └── databases/
+│       └── indexing-101.md                       -> category "engineering/databases"
+├── career/
+│   └── what-nobody-tells-you-about-freelancing.md
+└── life/
+    └── on-questioning-your-own-defaults.md
+```
+
+Every article needs frontmatter matching the schema in
+[`src/content.config.ts`](./src/content.config.ts):
+
+```md
+---
+title: "Your Title Here"
+description: "One or two sentences. Also used as the SEO/OG description."
+date: 2026-01-14
+updated: 2026-01-20 # optional — shown as "Updated" if present
+tags: ["engineering", "craft"]
+draft: false # true hides it outside `npm run dev`
+featured: false # true surfaces it in the homepage hero slot
+series: # optional — omit entirely for standalone articles
+  name: "Building a Distributed Cache"
+  part: 1
+cover: "./cover.jpg" # optional — relative to this file
+coverAlt: "Description of the cover image"
+seo: # optional — overrides for search/social only
+  title: "Custom <title> if different from the article title"
+  description: "Custom meta description"
+  noIndex: false
+---
+
+Your article body, in Markdown, starts here.
+```
+
+- **Category** comes entirely from the folder — there's no `category` field
+  to keep in sync.
+- **Tags** get automatic index pages at `/tags/<tag>`.
+- **Series** parts are automatically ordered by `part` and linked with
+  prev/next navigation; the series itself gets an index at `/series/<slug>`.
+- **Reading time** is computed automatically from the article body — nothing
+  to fill in.
+- Cover images go through Astro's built-in image optimization
+  (`astro:assets`), so use a relative path and a reasonably sized source
+  file.
+
+### The life & work timeline
+
+`/timeline` is generated from `timeline/timeline.json` on the `content`
+branch (synced to `src/content/timeline/timeline.json` locally) — a flat
+array of dated entries (`work`, `education`, `project`, `writing`, or
+`milestone`). Edit that file directly; it's intentionally not Markdown
+because these are one-line milestones, not articles.
+
+## Deploying to your own domain
+
+This repo deploys itself via [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)
+on every push to `main` _or_ `content`, using GitHub's native Pages Actions
+(no `gh-pages` branch, no third-party action).
+
+To use this template for your own subdomain:
+
+1. **Update branding** — edit `src/consts.ts` (title, tagline, author, nav
+   links, social URLs) and run `npm run generate:og` to regenerate the
+   default social image.
+2. **Set your domain** — update `site` in `astro.config.mjs` and the
+   contents of `public/CNAME` to your domain.
+3. **Enable Pages** — in the repo's Settings → Pages, set the source to
+   "GitHub Actions."
+4. **Point DNS at GitHub Pages** — add a `CNAME` record for your subdomain
+   (e.g. `notes`) pointing to `<your-username>.github.io`.
+5. **Start your own `content` branch** — create an orphan `content` branch
+   (`git checkout --orphan content && git rm -rf . `) with your own
+   `articles/` and `timeline/timeline.json`, replacing the samples.
+6. Push both branches. The workflow builds and deploys automatically on
+   every push to either one.
+
+## Project structure
+
+```
+src/
+├── components/       Reusable UI: header, footer, article card, SEO tags, TOC…
+├── content/
+│   ├── articles/      Synced from the `content` branch — gitignored here
+│   └── timeline/      Synced from the `content` branch — gitignored here
+├── content.config.ts  Zod schemas for both collections
+├── layouts/           BaseLayout (every page) and ArticleLayout (articles)
+├── pages/             File-based routing — see astro.build/en/basics/astro-pages
+├── styles/            global.css — theme tokens, typography, dark mode
+├── utils/             Content queries (categories, tags, series) and SEO helpers
+└── consts.ts          Site-wide config — the one file most forks need to edit
+```
+
+## License
+
+The **code, design, and template** are [MIT-licensed](./LICENSE), with one
+additional condition: if you reuse this template for your own site, you must
+keep a small, linked credit to [Zaber's Note](https://notes.zaber.dev) in
+your footer. See [LICENSE](./LICENSE) for the exact wording.
+
+The **written articles** are separately licensed — see
+[CONTENT-LICENSE.md](./CONTENT-LICENSE.md). In short: the engine is yours to
+reuse, the words are not.
+
+## Contributing
+
+Contributions to the engine (not the articles) are welcome — see
+[CONTRIBUTING.md](./CONTRIBUTING.md). Please also read the
+[Code of Conduct](./CODE_OF_CONDUCT.md). Found a security issue? See
+[SECURITY.md](./SECURITY.md) instead of opening a public issue.

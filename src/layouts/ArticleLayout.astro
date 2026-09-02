@@ -1,0 +1,157 @@
+---
+import type { MarkdownHeading } from "@astrojs/internal-helpers/markdown";
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ReadingProgress from "@/components/ReadingProgress.astro";
+import TableOfContents from "@/components/TableOfContents.astro";
+import SeriesNav from "@/components/SeriesNav.astro";
+import TagPill from "@/components/TagPill.astro";
+import { AUTHOR, AUTHOR_AVATAR_URL } from "@/consts";
+import {
+  estimateReadingTime,
+  formatCategoryLabel,
+  formatDate,
+  getArticleUrl,
+  getCategoryPath,
+  slugify,
+  type Article,
+} from "@/utils/content";
+import { articleJsonLd, breadcrumbJsonLd } from "@/utils/seo";
+
+interface Props {
+  article: Article;
+  headings: MarkdownHeading[];
+}
+
+const { article, headings } = Astro.props;
+const categoryPath = getCategoryPath(article);
+const readingMinutes = estimateReadingTime(article.body ?? "");
+const url = getArticleUrl(article);
+
+const breadcrumbs = [
+  { name: "Articles", url: "/articles" },
+  ...categoryPath.map((segment, i) => ({
+    name: formatCategoryLabel(segment),
+    url: `/categories/${categoryPath.slice(0, i + 1).join("/")}`,
+  })),
+  { name: article.data.title, url },
+];
+---
+
+<BaseLayout
+  title={article.data.seo.title ?? article.data.title}
+  description={article.data.seo.description ?? article.data.description}
+  path={url}
+  image={article.data.seo.image?.src ?? article.data.cover?.src}
+  type="article"
+  noIndex={article.data.seo.noIndex}
+  publishedTime={article.data.date}
+  modifiedTime={article.data.updated}
+  tags={article.data.tags}
+  jsonLd={[articleJsonLd(article, readingMinutes), breadcrumbJsonLd(breadcrumbs)]}
+>
+  <ReadingProgress />
+
+  <article class="mx-auto max-w-5xl px-6 py-12 sm:py-16">
+    <nav
+      aria-label="Breadcrumb"
+      class="mb-6 flex flex-wrap items-center gap-1.5 font-mono text-xs text-[var(--fg-muted)]"
+    >
+      {
+        breadcrumbs.slice(0, -1).map((crumb) => (
+          <>
+            <a href={crumb.url} class="no-underline hover:underline">
+              {crumb.name}
+            </a>
+            <span aria-hidden="true">/</span>
+          </>
+        ))
+      }
+      <span class="text-[var(--fg)]">{article.data.title}</span>
+    </nav>
+
+    <header class="max-w-3xl animate-fade-up">
+      {
+        article.data.series && (
+          <p class="mb-3 font-mono text-xs font-medium tracking-wide text-[var(--accent)] uppercase">
+            <a
+              href={`/series/${slugify(article.data.series.name)}`}
+              class="no-underline hover:underline"
+            >
+              {article.data.series.name}
+            </a>{" "}
+            — Part {article.data.series.part}
+          </p>
+        )
+      }
+      <h1
+        class="font-[family-name:var(--font-display)] text-4xl leading-[1.1] font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
+      >
+        {article.data.title}
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed text-[var(--fg-muted)]">
+        {article.data.description}
+      </p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-3 text-sm text-[var(--fg-muted)]">
+        <img
+          src={AUTHOR_AVATAR_URL}
+          alt=""
+          width="32"
+          height="32"
+          class="size-8 rounded-full border border-[var(--border)] object-cover"
+          loading="lazy"
+        />
+        <span class="font-medium text-[var(--fg)]">{AUTHOR.name}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingMinutes} min read</span>
+        {
+          article.data.updated && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>Updated {formatDate(article.data.updated)}</span>
+            </>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      article.data.cover && (
+        <Image
+          src={article.data.cover}
+          alt={article.data.coverAlt ?? ""}
+          width={1200}
+          height={630}
+          class="mt-10 w-full rounded-2xl border border-[var(--border)] object-cover"
+          priority
+        />
+      )
+    }
+
+    <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <div id="article-content" class="prose-article">
+        <slot />
+      </div>
+
+      <div class="order-first flex flex-col gap-6 lg:order-last">
+        <div class="lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-6">
+          <TableOfContents headings={headings} />
+          {article.data.series && <SeriesNav article={article} />}
+        </div>
+      </div>
+    </div>
+
+    {
+      article.data.tags.length > 0 && (
+        <div class="mt-12 flex flex-wrap gap-2 border-t border-[var(--border)] pt-8">
+          {article.data.tags.map((tag) => (
+            <TagPill tag={tag} />
+          ))}
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>

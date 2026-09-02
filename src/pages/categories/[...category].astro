@@ -1,0 +1,45 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleRow from "@/components/ArticleRow.astro";
+import {
+  getAllArticles,
+  getAllCategories,
+  getCategorySlug,
+  formatCategoryLabel,
+} from "@/utils/content";
+
+export async function getStaticPaths() {
+  const categories = await getAllCategories();
+  const articles = await getAllArticles();
+  return categories.map((category) => ({
+    params: { category },
+    props: { articles: articles.filter((a) => getCategorySlug(a) === category) },
+  }));
+}
+
+const { category } = Astro.params;
+const { articles } = Astro.props;
+const label = category.split("/").map(formatCategoryLabel).join(" / ");
+---
+
+<BaseLayout
+  title={`${label} articles`}
+  description={`Every article filed under ${label} on Zaber's Note.`}
+  path={`/categories/${category}`}
+>
+  <section class="mx-auto max-w-3xl px-6 py-12 sm:py-16">
+    <p class="font-mono text-sm text-[var(--accent)]">Category</p>
+    <h1
+      class="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-[var(--fg)] sm:text-5xl"
+    >
+      {label}
+    </h1>
+    <p class="mt-3 text-[var(--fg-muted)]">
+      {articles.length} article{articles.length === 1 ? "" : "s"}
+    </p>
+
+    <div class="mt-8">
+      {articles.map((article, index) => <ArticleRow article={article} index={index} />)}
+    </div>
+  </section>
+</BaseLayout>
