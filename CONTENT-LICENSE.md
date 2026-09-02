@@ -25,4 +25,4 @@ If you fork this repository to publish your own writing, replace everything
 under `src/content/` with your own words — the license above governs the
 engine you're reusing, not the words you put into it.
 
-Questions about reuse: mahedizaber51@gmail.com.
+Questions about reuse: hello@zaber.dev.

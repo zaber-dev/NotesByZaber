@@ -21,7 +21,7 @@ export const AUTHOR = {
   name: "Md Mahedi Zaman Zaber",
   shortName: "Zaber",
   bio: "Product-minded full-stack engineer, building things at the intersection of code and craft.",
-  email: "mahedizaber51@gmail.com",
+  email: "hello@zaber.dev",
   twitter: "https://twitter.com/zaberdev",
   github: "https://github.com/zaber-dev",
   website: "https://zealtyro.com",

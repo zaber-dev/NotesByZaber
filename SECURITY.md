@@ -14,7 +14,7 @@ If you find a security issue — for example, a way to inject content through
 the build process, a vulnerable dependency, or a GitHub Actions workflow
 misconfiguration — please **do not open a public issue**.
 
-Instead, email **mahedizaber51@gmail.com** with:
+Instead, email **hello@zaber.dev** with:
 
 - A description of the issue and its potential impact
 - Steps to reproduce, if applicable
