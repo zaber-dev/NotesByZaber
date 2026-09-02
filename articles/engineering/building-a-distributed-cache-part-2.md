@@ -8,7 +8,7 @@ series:
   part: 2
 ---
 
-In [Part 1](/articles/engineering/building-a-distributed-cache-part-1) we decided on consistent hashing and last-write-wins replication. Now we implement the ring itself, and write a test that would catch us if we got it wrong.
+In [Part 1](/notes/engineering/building-a-distributed-cache-part-1) we decided on consistent hashing and last-write-wins replication. Now we implement the ring itself, and write a test that would catch us if we got it wrong.
 
 ## The ring, for real this time
 

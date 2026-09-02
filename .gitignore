@@ -1,0 +1,10 @@
+# This branch holds only content (articles/, timeline/). Everything else
+# here is leftover working-tree state from the engine (main) branch that
+# git checkout doesn't clean up automatically — never commit it.
+*
+!.gitignore
+!README.md
+!articles/
+!articles/**
+!timeline/
+!timeline/**

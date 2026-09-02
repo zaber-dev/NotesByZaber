@@ -53,4 +53,4 @@ We start with last-write-wins on purpose. Part 3 revisits this once we've felt t
 
 ## What's next
 
-In [Part 2](/articles/engineering/building-a-distributed-cache-part-2), we implement the ring and the client library, and write the first test that proves a node can leave the cluster without losing data.
+In [Part 2](/notes/engineering/building-a-distributed-cache-part-2), we implement the ring and the client library, and write the first test that proves a node can leave the cluster without losing data.
