@@ -4,6 +4,11 @@ name: Deploy to GitHub Pages
 # engine lives on `main` — either one changing should publish a new build,
 # so both branches trigger this workflow. The "Sync content" step below is
 # what stitches them together; the checkout itself always uses `main`.
+#
+# GitHub only fires a branch's push triggers using the workflow file that
+# exists on that branch, so an identical copy of this file also lives at
+# `.github/workflows/deploy.yml` on the `content` branch — otherwise pushes
+# there would never trigger anything. Keep the two files identical.
 on:
   push:
     branches: [main, content]
