@@ -1,6 +1,7 @@
-# This branch holds only content (articles/, timeline/, site.json, now.json).
-# Everything else here is leftover working-tree state from the engine (main)
-# branch that git checkout doesn't clean up automatically — never commit it.
+# This branch holds only content (articles/, timeline/, site.json, now.json,
+# about.md). Everything else here is leftover working-tree state from the
+# engine (main) branch that git checkout doesn't clean up automatically —
+# never commit it.
 *
 !.gitignore
 !README.md
@@ -10,3 +11,4 @@
 !timeline/**
 !site.json
 !now.json
+!about.md
