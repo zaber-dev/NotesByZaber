@@ -1,5 +1,6 @@
 # This branch holds only content (articles/, timeline/, site.json, now.json,
-# about.md). Everything else here is leftover working-tree state from the
+# about.md) plus a copy of the deploy workflow (see .github/workflows/ below
+# for why). Everything else here is leftover working-tree state from the
 # engine (main) branch that git checkout doesn't clean up automatically —
 # never commit it.
 *
@@ -12,3 +13,6 @@
 !site.json
 !now.json
 !about.md
+!.github/
+!.github/workflows/
+!.github/workflows/deploy.yml

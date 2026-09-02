@@ -1,0 +1,64 @@
+name: Deploy to GitHub Pages
+
+# This is a copy of the same file on `main` — see the comment there. GitHub
+# only fires a branch's `push` triggers using the workflow file that exists
+# on THAT branch, so `content` needs its own copy of this file for pushing
+# here to actually kick off a deploy at all, even though every step below
+# still runs against `main`'s code (see "Checkout engine (main)"). Keep
+# this file identical to main's; if you change one, change both.
+on:
+  push:
+    branches: [main, content]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout engine (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync content from the content branch
+        run: npm run sync:content
+
+      - name: Build
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
