@@ -1,0 +1,39 @@
+[
+  {
+    "id": "2021-github",
+    "date": "2021-08-08",
+    "title": "Started shipping in public",
+    "description": "Opened the GitHub account this site's code now lives on, and started building in the open.",
+    "type": "milestone"
+  },
+  {
+    "id": "2022-fullstack",
+    "date": "2022-01-01",
+    "title": "Went deep on full-stack engineering",
+    "description": "Replace me — describe the project, role, or stack shift that mattered here.",
+    "type": "work"
+  },
+  {
+    "id": "2023-zealtyro",
+    "date": "2023-01-01",
+    "title": "Founded ZealTyro",
+    "description": "Replace me — a sentence or two on why you started it and what it does.",
+    "type": "work",
+    "link": "https://zealtyro.com"
+  },
+  {
+    "id": "2024-blockchain",
+    "date": "2024-01-01",
+    "title": "Picked up blockchain development",
+    "description": "Replace me — the project or problem that pulled you into this space.",
+    "type": "project"
+  },
+  {
+    "id": "2026-notes",
+    "date": "2026-09-02",
+    "title": "Launched Zaber's Note",
+    "description": "This site — a place for things learned, built, broken, questioned, and figured out.",
+    "type": "writing",
+    "link": "https://notes.zaber.dev"
+  }
+]
