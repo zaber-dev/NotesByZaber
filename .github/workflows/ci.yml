@@ -25,5 +25,8 @@ jobs:
       - name: Check formatting
         run: npm run format:check
 
+      - name: Sync content from the content branch
+        run: npm run sync:content
+
       - name: Type-check & build
         run: npm run build
